@@ -6348,6 +6348,9 @@ func (m *UI) applyThemeForProvider(providerID string) {
 // data.
 func (m *UI) applyTheme(s styles.Styles) {
 	*m.com.Styles = s
+	// The theme carries no config options, so re-apply the ones that live
+	// outside it rather than reverting them on every swap.
+	common.ApplyTUIOptions(m.com.Styles, m.com.Config())
 	common.InvalidateStyleCaches()
 	m.refreshStyles()
 	m.chat.Restyle()

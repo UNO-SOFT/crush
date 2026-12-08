@@ -175,6 +175,7 @@ Option keys are kebab-case in `crushrc` and snake_case under `options` in
 | `option ui scrollbar`                | `options.tui.scrollbar`                     |
 | `option ui exit-banner`              | `options.tui.exit_banner`                   |
 | `option ui timestamps`               | `options.tui.timestamps`                    |
+| `option ui spinner`                  | `options.tui.spinner`                       |
 | `option ui completions-max-depth`    | `options.tui.completions.max_depth`         |
 | `option ui completions-max-items`    | `options.tui.completions.max_items`         |
 
@@ -376,6 +377,11 @@ Available Keys:
                                 hint, none hides it entirely
   timestamps 12h|24h|off        choose the completion timestamp format (default
                                 24h); off hides the timestamp
+  spinner scramble|dots         choose the working indicator shown next to
+                                running tools and turns: scramble is the
+                                colorful field of scrambled characters
+                                (default), dots a single glyph that advances
+                                slowly
   completions-max-depth int     maximum directory depth shown by completions
   completions-max-items int     maximum items returned to completions
 ```
@@ -394,6 +400,7 @@ option ui key-glyphs false
 option ui scrollbar always
 option ui exit-banner compact
 option ui timestamps 12h
+option ui spinner dots
 option ui completions-max-depth 4
 option ui completions-max-items 200
 ```
@@ -415,6 +422,8 @@ option ui completions-max-items 200
         "max_depth": 4,
         "max_items": 200
       }
+      "spinner": "dots",
+      "completions": { "max_depth": 4, "max_items": 200 }
     }
   }
 }

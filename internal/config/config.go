@@ -388,6 +388,7 @@ type TUIOptions struct {
 	KeyGlyphs   *bool           `json:"key_glyphs,omitempty" jsonschema:"description=Show ctrl\\, alt\\, and shift as glyphs (⌃ ⌥ ⇧) in key hints (off by default)"`
 	ExitBanner  ExitBanner      `json:"exit_banner,omitempty" jsonschema:"description=Exit banner style after quitting Crush,enum=default,enum=compact,enum=none,default=default"`
 	Timestamps  TimestampFormat `json:"timestamps,omitempty" jsonschema:"description=Completion timestamp format. Off hides the timestamp.,enum=12h,enum=24h,enum=off,default=24h"`
+	Spinner     SpinnerStyle    `json:"spinner,omitempty" jsonschema:"description=Working indicator next to running tools and turns: scramble is the colorful field of scrambled characters\\, dots a single glyph that advances slowly,enum=scramble,enum=dots,default=scramble"`
 }
 
 // IsTransparent reports whether the TUI draws a transparent background. The

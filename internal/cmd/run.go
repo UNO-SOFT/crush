@@ -253,6 +253,7 @@ func runNonInteractive(
 			GradColorA:  t.WorkingGradFromColor,
 			GradColorB:  t.WorkingGradToColor,
 			CycleColors: true,
+			Simple:      t.WorkingSpinnerSimple,
 		})
 		spinner.Start()
 	}

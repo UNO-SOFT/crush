@@ -403,8 +403,10 @@ func (app *App) RunNonInteractive(ctx context.Context, output io.Writer, prompt,
 
 	if !hideSpinner && stderrTTY {
 		activeTheme := ""
+		simpleSpinner := false
 		if cfg := app.config.Config(); cfg != nil && cfg.Options != nil && cfg.Options.TUI != nil {
 			activeTheme = cfg.Options.TUI.ActiveTheme
+			simpleSpinner = cfg.SimpleSpinner()
 		}
 		t := styles.ThemeFromConfig(activeTheme)
 
@@ -414,6 +416,7 @@ func (app *App) RunNonInteractive(ctx context.Context, output io.Writer, prompt,
 			GradColorA:  t.WorkingGradFromColor,
 			GradColorB:  t.WorkingGradToColor,
 			CycleColors: true,
+			Simple:      simpleSpinner,
 		})
 		spinner.Start()
 	}

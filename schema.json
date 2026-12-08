@@ -1496,6 +1496,15 @@
           ],
           "description": "Completion timestamp format. Off hides the timestamp.",
           "default": "24h"
+        },
+        "spinner": {
+          "type": "string",
+          "enum": [
+            "scramble",
+            "dots"
+          ],
+          "description": "Working indicator next to running tools and turns: scramble is the colorful field of scrambled characters, dots a single glyph that advances slowly",
+          "default": "scramble"
         }
       },
       "additionalProperties": false,

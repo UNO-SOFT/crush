@@ -86,6 +86,9 @@ func largeModelProviderID(ws workspace.Workspace) string {
 // NewCommon returns common UI configurations using the given theme.
 func NewCommon(ws workspace.Workspace, themeName string) *Common {
 	s := LoadThemeStyles(themeName)
+	if ws != nil {
+		ApplyTUIOptions(&s, ws.Config())
+	}
 	return &Common{
 		Workspace: ws,
 		Styles:    &s,
@@ -111,7 +114,16 @@ func LoadThemeStyles(name string) styles.Styles {
 // active_theme field selects either a built-in theme or a global user theme
 // file.
 func ThemeStylesFromConfig(cfg *config.Config) styles.Styles {
-	return LoadThemeStyles(ThemeNameFromConfig(cfg))
+	s := LoadThemeStyles(ThemeNameFromConfig(cfg))
+	ApplyTUIOptions(&s, cfg)
+	return s
+}
+
+// ApplyTUIOptions copies the rendering options that live outside the theme
+// into s. A theme swap replaces every color in Styles, so callers that
+// replace the active styles must re-apply these afterwards.
+func ApplyTUIOptions(s *styles.Styles, cfg *config.Config) {
+	s.WorkingSpinnerSimple = cfg.SimpleSpinner()
 }
 
 // IsHyper reports whether the currently selected large model is provided

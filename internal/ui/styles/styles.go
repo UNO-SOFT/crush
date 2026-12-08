@@ -265,6 +265,11 @@ type Styles struct {
 	ThinkingLabelColor   color.Color // Label text color for thinking/summarizing spinners
 	CanceledLabelColor   color.Color // Label text color for canceled prompts
 
+	// WorkingSpinnerSimple swaps the scrambled rune field of the working
+	// indicator for a single, slowly advancing glyph. It is not a theme
+	// property: it mirrors the ui.spinner config option.
+	WorkingSpinnerSimple bool
+
 	// Section Title
 	Section struct {
 		Title lipgloss.Style

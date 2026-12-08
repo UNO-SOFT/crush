@@ -50,7 +50,10 @@ func newTurnAnim(sty *styles.Styles, id string, suffix func() string) *anim.Anim
 		GradColorB:  sty.WorkingGradToColor,
 		LabelColor:  sty.ThinkingLabelColor,
 		CycleColors: true,
-		Suffix:      suffix,
+		Simple:      sty.WorkingSpinnerSimple,
+		Suffix: func() string {
+			return common.Elapsed(id)
+		},
 		SuffixColor: sty.WorkingTimerColor,
 	})
 }

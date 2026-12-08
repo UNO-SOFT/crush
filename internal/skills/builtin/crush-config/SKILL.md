@@ -268,6 +268,9 @@ option reset <list-key>    # clear a list option back to empty
   `option ui scrollbar default|always|never`,
   `option ui exit-banner default|compact|none`,
   `option ui timestamps 12h|24h|off` (default `24h`),
+  `option ui spinner scramble|dots` (default `scramble`, the colorful field
+  of scrambled characters next to running tools and turns; `dots` draws one
+  braille glyph that advances slowly and keeps a single color),
   `option ui completions-max-depth N`, `option ui completions-max-items N`.
 - **Environment**: `export FOO=bar` in a `crushrc` sets `FOO` in Crush's
   environment on startup (the top-level `env` object in JSON). Only vars
@@ -303,6 +306,7 @@ option ui compact true
 option ui diff unified
 option ui exit-banner compact
 option ui timestamps 12h
+option ui spinner dots
 ```
 
 Completion timestamps use the local timezone and include the date for replies

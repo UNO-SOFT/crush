@@ -45,6 +45,11 @@ const (
 
 	// Default number of cycling chars.
 	defaultNumCyclingChars = 10
+
+	// simpleSpinnerHold is how many animation steps one simple spinner
+	// glyph is held. With fps == 20 the glyph advances every 200ms, which
+	// reads as calm next to a scramble that changes on every frame.
+	simpleSpinnerHold = 4
 )
 
 // Default colors for gradient.
@@ -57,6 +62,10 @@ var (
 	availableRunes = []rune("0123456789abcdefABCDEF~!@#$£€%^&*()+=_")
 	ellipsisFrames = []string{".", "..", "...", ""}
 )
+
+// GlyphFrames is the braille cycle a simple spinner advances through, one
+// glyph at a time.
+var GlyphFrames = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
 
 // Internal ID management. The ID seeds the deterministic birth schedule so
 // two spinners built from the same settings do not animate in lockstep.
@@ -81,8 +90,8 @@ var animCacheMap = csync.NewMap[string, *animCache]()
 // settingsHash creates a hash key for the settings to use for caching
 func settingsHash(opts Settings) string {
 	h := xxh3.New()
-	fmt.Fprintf(h, "%d-%s-%v-%v-%v-%t-%v",
-		opts.Size, opts.Label, opts.LabelColor, opts.GradColorA, opts.GradColorB, opts.CycleColors, opts.SuffixColor)
+	fmt.Fprintf(h, "%d-%s-%v-%v-%v-%t-%t-%v",
+		opts.Size, opts.Label, opts.LabelColor, opts.GradColorA, opts.GradColorB, opts.CycleColors, opts.Simple, opts.SuffixColor)
 	return fmt.Sprintf("%x", h.Sum(nil))
 }
 
@@ -108,6 +117,11 @@ type Settings struct {
 	// animated ellipsis are visible. Useful for non-LLM contexts where
 	// scrambled glyphs imply "thinking" rather than "running".
 	NoScramble bool
+
+	// Simple swaps the scrambled rune field for a single braille glyph
+	// that advances slowly and holds one color instead of cycling the
+	// gradient. Size is ignored.
+	Simple bool
 
 	// Suffix is an optional function that returns a dynamic suffix string
 	// to render after the label and ellipsis. Called on every Render().
@@ -166,9 +180,12 @@ func New(opts Settings) *Anim {
 	} else {
 		a.id = fmt.Sprintf("%d", nextID())
 	}
-	if opts.NoScramble {
+	switch {
+	case opts.Simple:
+		a.cyclingCharWidth = 1
+	case opts.NoScramble:
 		a.cyclingCharWidth = 0
-	} else {
+	default:
 		a.cyclingCharWidth = opts.Size
 	}
 	a.labelColor = opts.LabelColor
@@ -183,9 +200,9 @@ func New(opts Settings) *Anim {
 		a.suffixColor = opts.LabelColor
 	}
 
-	// NoScramble means no cycling chars and no birth animation. Mark as
-	// initialized immediately so the label renders without a fade-in.
-	if opts.NoScramble {
+	// NoScramble and Simple have no birth animation. Mark as initialized
+	// immediately so they render without a fade-in.
+	if opts.NoScramble || opts.Simple {
 		a.initialized.Store(true)
 	}
 
@@ -231,70 +248,10 @@ func (a *Anim) buildFrames() {
 		// Render the label
 		a.renderLabel(opts.Label)
 
-		// Pre-generate gradient.
-		var ramp []color.Color
-		numFrames := prerenderedFrames
-		if opts.CycleColors {
-			ramp = makeGradientRamp(a.width*3, opts.GradColorA, opts.GradColorB, opts.GradColorA, opts.GradColorB)
-			numFrames = a.width * 2
+		if opts.Simple {
+			a.buildSimpleFrames(opts)
 		} else {
-			ramp = makeGradientRamp(a.width, opts.GradColorA, opts.GradColorB)
-		}
-
-		// Pre-render initial characters.
-		a.initialFrames = make([][]string, numFrames)
-		offset := 0
-		for i := range a.initialFrames {
-			a.initialFrames[i] = make([]string, a.width+labelGapWidth+a.labelWidth)
-			for j := range a.initialFrames[i] {
-				if j+offset >= len(ramp) {
-					continue // skip if we run out of colors
-				}
-
-				var c color.Color
-				if j <= a.cyclingCharWidth {
-					c = ramp[j+offset]
-				} else {
-					c = opts.LabelColor
-				}
-
-				// Also prerender the initial character with Lip Gloss to avoid
-				// processing in the render loop.
-				a.initialFrames[i][j] = lipgloss.NewStyle().
-					Foreground(c).
-					Render(string(initialChar))
-			}
-			if opts.CycleColors {
-				offset++
-			}
-		}
-
-		// Prerender scrambled rune frames for the animation. Seed
-		// the rune picker off the settings hash so cyclingFrames is
-		// a pure function of Settings: two processes with identical
-		// Settings populate the cache with the same glyphs, which
-		// keeps any cross-process golden-file comparison stable.
-		seed := xxh3.HashString(cacheKey)
-		rng := rand.New(rand.NewPCG(seed, ^seed))
-		a.cyclingFrames = make([][]string, numFrames)
-		offset = 0
-		for i := range a.cyclingFrames {
-			a.cyclingFrames[i] = make([]string, a.width)
-			for j := range a.cyclingFrames[i] {
-				if j+offset >= len(ramp) {
-					continue // skip if we run out of colors
-				}
-
-				// Also prerender the color with Lip Gloss here to avoid processing
-				// in the render loop.
-				r := availableRunes[rng.IntN(len(availableRunes))]
-				a.cyclingFrames[i][j] = lipgloss.NewStyle().
-					Foreground(ramp[j+offset]).
-					Render(string(r))
-			}
-			if opts.CycleColors {
-				offset++
-			}
+			a.buildScrambleFrames(opts, cacheKey)
 		}
 
 		// Cache the results
@@ -340,6 +297,95 @@ func (a *Anim) buildFrames() {
 
 // Label returns the current label.
 func (a *Anim) Label() string { return a.settings.Label }
+
+// buildSimpleFrames prerenders the frames of a simple spinner: one braille
+// glyph column, held in a single color, each glyph lasting simpleSpinnerHold
+// animation steps. The frame rows are one cell wide because only the first
+// column is ever read back.
+func (a *Anim) buildSimpleFrames(opts Settings) {
+	// A nil label color means the terminal default, matching the label, so
+	// the spinner stays as plain as the text beside it.
+	var style lipgloss.Style
+	if !colorIsUnset(opts.LabelColor) {
+		style = lipgloss.NewStyle().Foreground(opts.LabelColor)
+	}
+
+	a.initialFrames = nil
+	a.cyclingFrames = make([][]string, len(GlyphFrames)*simpleSpinnerHold)
+	for i := range a.cyclingFrames {
+		a.cyclingFrames[i] = []string{style.Render(GlyphFrames[i/simpleSpinnerHold])}
+	}
+}
+
+// buildScrambleFrames prerenders the scrambled rune field and its gradient
+// entrance frames.
+func (a *Anim) buildScrambleFrames(opts Settings, cacheKey string) {
+	// Pre-generate gradient.
+	var ramp []color.Color
+	numFrames := prerenderedFrames
+	if opts.CycleColors {
+		ramp = makeGradientRamp(a.width*3, opts.GradColorA, opts.GradColorB, opts.GradColorA, opts.GradColorB)
+		numFrames = a.width * 2
+	} else {
+		ramp = makeGradientRamp(a.width, opts.GradColorA, opts.GradColorB)
+	}
+
+	// Pre-render initial characters.
+	a.initialFrames = make([][]string, numFrames)
+	offset := 0
+	for i := range a.initialFrames {
+		a.initialFrames[i] = make([]string, a.width+labelGapWidth+a.labelWidth)
+		for j := range a.initialFrames[i] {
+			if j+offset >= len(ramp) {
+				continue // skip if we run out of colors
+			}
+
+			var c color.Color
+			if j <= a.cyclingCharWidth {
+				c = ramp[j+offset]
+			} else {
+				c = opts.LabelColor
+			}
+
+			// Also prerender the initial character with Lip Gloss to avoid
+			// processing in the render loop.
+			a.initialFrames[i][j] = lipgloss.NewStyle().
+				Foreground(c).
+				Render(string(initialChar))
+		}
+		if opts.CycleColors {
+			offset++
+		}
+	}
+
+	// Prerender scrambled rune frames for the animation. Seed
+	// the rune picker off the settings hash so cyclingFrames is
+	// a pure function of Settings: two processes with identical
+	// Settings populate the cache with the same glyphs, which
+	// keeps any cross-process golden-file comparison stable.
+	seed := xxh3.HashString(cacheKey)
+	rng := rand.New(rand.NewPCG(seed, ^seed))
+	a.cyclingFrames = make([][]string, numFrames)
+	offset = 0
+	for i := range a.cyclingFrames {
+		a.cyclingFrames[i] = make([]string, a.width)
+		for j := range a.cyclingFrames[i] {
+			if j+offset >= len(ramp) {
+				continue // skip if we run out of colors
+			}
+
+			// Also prerender the color with Lip Gloss here to avoid processing
+			// in the render loop.
+			r := availableRunes[rng.IntN(len(availableRunes))]
+			a.cyclingFrames[i][j] = lipgloss.NewStyle().
+				Foreground(ramp[j+offset]).
+				Render(string(r))
+		}
+		if opts.CycleColors {
+			offset++
+		}
+	}
+}
 
 // SetLabel updates the label text and re-renders it.
 func (a *Anim) SetLabel(newLabel string) {

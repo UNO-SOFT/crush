@@ -15,7 +15,7 @@ import (
 // subAgentSpinnerFrames animates the running marker. The sidebar is rebuilt
 // on every animation tick while a dispatch item is spinning, so deriving the
 // frame from the clock is enough to make it move without its own ticker.
-var subAgentSpinnerFrames = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
+var subAgentSpinnerFrames = anim.GlyphFrames
 
 // subAgentSpinner returns the frame for the given moment.
 func subAgentSpinner(now time.Time) string {

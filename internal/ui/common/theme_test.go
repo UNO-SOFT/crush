@@ -28,6 +28,34 @@ func testColorHex(c color.Color) string {
 	return fmt.Sprintf("#%02x%02x%02x", r>>8, g>>8, b>>8)
 }
 
+// TestThemeStylesFromConfig_Spinner verifies that the working spinner option
+// survives theme resolution, since it is not part of any theme.
+func TestThemeStylesFromConfig_Spinner(t *testing.T) {
+	t.Parallel()
+
+	for _, tt := range []struct {
+		name    string
+		spinner config.SpinnerStyle
+		simple  bool
+	}{
+		{name: "unset"},
+		{name: "scramble", spinner: config.SpinnerStyleScramble},
+		{name: "dots", spinner: config.SpinnerStyleDots, simple: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			cfg := &config.Config{
+				Options: &config.Options{
+					TUI: &config.TUIOptions{Spinner: tt.spinner},
+				},
+			}
+			require.Equal(t, tt.simple, ThemeStylesFromConfig(cfg).WorkingSpinnerSimple)
+		})
+	}
+	require.False(t, ThemeStylesFromConfig(nil).WorkingSpinnerSimple, "no config means the default")
+}
+
 func TestThemeStylesFromConfig_UserFileFallback(t *testing.T) {
 	// Config resolution delegates to LoadTheme, which checks global user files
 	// before built-ins.

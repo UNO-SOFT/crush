@@ -255,6 +255,7 @@ func newBaseToolMessageItem(
 		LabelColor:  sty.WorkingLabelColor,
 		CycleColors: true,
 		Suffix:      t.turnTimer.text,
+		Simple:      sty.WorkingSpinnerSimple,
 		SuffixColor: sty.WorkingTimerColor,
 	})
 

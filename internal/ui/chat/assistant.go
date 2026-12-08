@@ -295,6 +295,7 @@ func NewAssistantMessageItem(sty *styles.Styles, message *message.Message) Messa
 			GradColorB:  sty.WorkingGradToColor,
 			LabelColor:  sty.WorkingLabelColor,
 			CycleColors: true,
+			Simple:      sty.WorkingSpinnerSimple,
 			Suffix:      func() string { return common.FormatDuration(common.ElapsedSince(startedAt, time.Now())) },
 			SuffixColor: sty.WorkingTimerColor,
 		})
