@@ -12,6 +12,7 @@ import (
 	"runtime"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/charmbracelet/x/ansi"
@@ -21,6 +22,7 @@ import (
 	"github.com/charmbracelet/crush/internal/fsext"
 	"github.com/charmbracelet/crush/internal/permission"
 	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/charmbracelet/crush/internal/sandbox"
 	"github.com/charmbracelet/crush/internal/shell"
 )
 
@@ -356,6 +358,7 @@ func NewBashTool(permissions permission.Service, workingDir, spillDir string, at
 				Coreutils:  coreutils,
 				// Nobody approved this command, so git runs hardened.
 				HardenGit: auto,
+				Sandbox:   yoloSandboxed(mode),
 			}
 			return executeBashCommand(ctx, params, shellOpts, spillDir, maxBackgroundJobs, jobs, scope, reporter)
 		},
@@ -404,6 +407,38 @@ func yoloBlockedMessage(check shell.CommandCheck, blocked []string) string {
 	return fmt.Sprintf("blocked: %s, and yolo mode blocks dangerous commands without asking. Tell the user: they can switch to normal mode to be asked about it or use sysadmin mode to allow it%s.", check.Blocked(), fix)
 }
 
+// yoloSandboxed reports whether a command run in mode is confined by the
+// Landlock sandbox. Yolo mode never prompts, so the sandbox is what keeps a
+// command from rewriting files it was never asked to touch. --i-want-to-die
+// opts out, and so does a system without Landlock: there the command runs
+// unrestricted, exactly as it did before the sandbox existed.
+func yoloSandboxed(mode permission.PermissionMode) bool {
+	if mode != permission.PermissionModeYolo || sandbox.OptOut() {
+		return false
+	}
+	if !sandbox.Available() {
+		warnNoSandbox()
+		return false
+	}
+	return true
+}
+
+// warnNoSandbox says once that yolo mode wanted a sandbox this system cannot
+// provide, so a user on an old kernel learns why nothing is confined instead
+// of assuming something is. Repeating it per command would bury the log.
+var warnNoSandbox = sync.OnceFunc(func() {
+	slog.Warn("Landlock sandbox unavailable; yolo-mode bash commands run unrestricted")
+})
+
+// sandboxHint explains a command that failed inside the sandbox. Without it
+// a denied write reads like a bug in the project rather than a policy.
+const sandboxHint = "The command ran in the yolo-mode Landlock sandbox, which allows writing only beneath its working directory, the temporary directories, and the package caches. Writing anywhere else fails with a permission error. The user can disable the sandbox with --i-want-to-die."
+
+// sandboxBrokenHint explains a command that never ran because the sandbox
+// could not be applied. Retrying is pointless, so the model is told to hand
+// this to the user instead.
+const sandboxBrokenHint = "The command did not run: the yolo-mode Landlock sandbox could not be applied on this system. Tell the user; they can run crush with --i-want-to-die to disable the sandbox."
+
 func executeBashCommand(ctx context.Context, params BashParams, shellOpts *shell.Options, spillDir string, maxBackgroundJobs int, jobs BackgroundJobs, scope shell.JobScope, progress *progressReporter) (fantasy.ToolResponse, error) {
 	// If explicitly requested as background, start immediately with detached context
 	if params.RunInBackground {
@@ -433,7 +468,7 @@ func executeBashCommand(ctx context.Context, params BashParams, shellOpts *shell
 			// Command failed or completed very quickly
 			bgManager.Remove(bgShell.ID)
 
-			stdout = formatOutput(stdout, stderr, execErr, spillDir)
+			stdout = formatBashOutput(stdout, stderr, execErr, shellOpts, spillDir)
 
 			metadata := BashResponseMetadata{
 				StartTime:        startTime.UnixMilli(),
@@ -506,7 +541,7 @@ wait:
 		// Don't call Kill() as it cancels the context and corrupts the exit code
 		bgManager.Remove(bgShell.ID)
 
-		stdout = formatOutput(stdout, stderr, execErr, spillDir)
+		stdout = formatBashOutput(stdout, stderr, execErr, shellOpts, spillDir)
 
 		metadata := BashResponseMetadata{
 			StartTime:        startTime.UnixMilli(),
@@ -536,6 +571,21 @@ wait:
 	}
 	response := fmt.Sprintf("Command is taking longer than expected and has been moved to background.\n\nBackground shell ID: %s\n\n%s", bgShell.ID, jobs.nextSteps())
 	return fantasy.WithResponseMetadata(fantasy.NewTextResponse(response), metadata), nil
+}
+
+// formatBashOutput formats a finished command's output, adding the sandbox
+// explanation when the command failed inside one so a denied write is not
+// mistaken for a broken project.
+func formatBashOutput(stdout, stderr string, execErr error, shellOpts *shell.Options, spillDir string) string {
+	out := formatOutput(stdout, stderr, execErr, spillDir)
+	switch {
+	case execErr == nil || !shellOpts.Sandbox:
+		return out
+	case sandbox.IsSandboxFailure(stderr):
+		return out + "\n\n" + sandboxBrokenHint
+	default:
+		return out + "\n\n" + sandboxHint
+	}
 }
 
 // formatOutput joins stdout, stderr, and how the command ended.

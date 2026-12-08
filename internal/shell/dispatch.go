@@ -45,15 +45,16 @@ const probeWindow = 128
 // blockFuncs is the block list. It gates the interpreter a shebang script
 // names, and is passed to the nested runner built for the shell-source case
 // so deny rules apply recursively to commands an in-process script invokes.
-// coreutils is likewise passed to the nested runner so the script's core
-// utilities resolve the same way its parent's do. Neither can reach inside
-// a child process: once a shebang script is handed to an external
-// interpreter, whatever that interpreter goes on to run is beyond this
-// handler's view.
+// opts carries the rest of the exec configuration (coreutils mode, and the
+// sandbox decision) to the nested runner so the script resolves core
+// utilities and confines its writes the same way its parent does. None of
+// this can reach inside a child process: once a shebang script is handed to
+// an external interpreter, whatever that interpreter goes on to run is
+// beyond this handler's view.
 //
 // base is called directly for shebang interpreters, not through the chain,
 // so no middleware can intercept the interpreter.
-func scriptDispatchHandler(base interp.ExecHandlerFunc, blockFuncs []BlockFunc, coreutils CoreutilsMode) execMiddleware {
+func scriptDispatchHandler(base interp.ExecHandlerFunc, opts *Options) execMiddleware {
 	return func(next interp.ExecHandlerFunc) interp.ExecHandlerFunc {
 		return func(ctx context.Context, args []string) error {
 			if len(args) == 0 || !isPathPrefixed(args[0]) {
@@ -71,11 +72,11 @@ func scriptDispatchHandler(base interp.ExecHandlerFunc, blockFuncs []BlockFunc, 
 
 			switch {
 			case hasShebang(probe):
-				return dispatchShebang(ctx, base, scriptPath, probe, args, blockFuncs)
+				return dispatchShebang(ctx, base, scriptPath, probe, args, opts.BlockFuncs)
 			case isBinary(probe):
 				return next(ctx, args)
 			default:
-				return runShellSource(ctx, scriptPath, args, blockFuncs, coreutils)
+				return runShellSource(ctx, scriptPath, args, opts)
 			}
 		}
 	}
@@ -391,7 +392,7 @@ func parseEnvShebang(rest string) (*shebang, error) {
 // This is the only branch that reads the full file; probeFile keeps its
 // read to probeWindow bytes so the binary/shebang paths never touch more
 // than 128 bytes of I/O.
-func runShellSource(ctx context.Context, path string, args []string, blockFuncs []BlockFunc, coreutils CoreutilsMode) error {
+func runShellSource(ctx context.Context, path string, args []string, opts *Options) error {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return err
@@ -404,22 +405,22 @@ func runShellSource(ctx context.Context, path string, args []string, blockFuncs 
 
 	hc := interp.HandlerCtx(ctx)
 
-	opts := []interp.RunnerOption{
+	runnerOpts := []interp.RunnerOption{
 		interp.StdIO(hc.Stdin, hc.Stdout, hc.Stderr),
 		interp.Interactive(false),
 		interp.Env(hc.Env),
 		interp.Dir(hc.Dir),
-		execHandlerOption(blockFuncs, coreutils),
+		execHandlerOption(opts),
 	}
 	if len(args) > 1 {
 		// Params with a leading "--" avoids any of args[1:] being
 		// misinterpreted as set-options (e.g. a user passing "-e" as
 		// a positional arg to their script).
 		params := append([]string{"--"}, args[1:]...)
-		opts = append(opts, interp.Params(params...))
+		runnerOpts = append(runnerOpts, interp.Params(params...))
 	}
 
-	runner, err := interp.New(opts...)
+	runner, err := interp.New(runnerOpts...)
 	if err != nil {
 		return fmt.Errorf("could not build runner for %s: %w", path, err)
 	}

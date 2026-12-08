@@ -103,6 +103,29 @@ allows those too. To start in one of these modes every time, set
 [`option default-mode`](/configuration/options#option-default-mode) to `yolo`
 or `sysadmin`, and pass `--normal` on the launches where you want prompts back.
 
+### The yolo sandbox
+
+Because nothing prompts in `yolo` mode, every command the `bash` tool runs
+there is confined by a [Landlock](https://landlock.io) sandbox: it may read
+and execute anything, but it may only write beneath its working directory, the
+temporary directories, and the package caches (`~/.cache` and the Go module
+cache). A write anywhere else fails with a permission error. The same write
+surface is enforced for redirections Crush opens itself, so `echo x > ~/.bashrc`
+fails just as a program writing there would.
+
+The sandbox needs Landlock, so it is Linux-only, and it needs Landlock ABI 3
+(Linux 6.2 or later). Elsewhere `yolo` mode runs commands the way it always
+did.
+
+To run commands without the sandbox, pass `--i-want-to-die`:
+
+```bash
+crush -y --i-want-to-die
+```
+
+`sysadmin` mode (`-yy`) is never sandboxed: it is the mode that refuses
+nothing, so confining writes would contradict it.
+
 ## Command Reference
 
 `permissions` configures tool permissions. `allow` skips approval prompts;

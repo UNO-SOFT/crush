@@ -9,6 +9,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/charmbracelet/crush/internal/sandbox"
 	"mvdan.cc/sh/v3/interp"
 )
 
@@ -36,7 +37,13 @@ func isolateProcess(cmd *exec.Cmd) {
 // The implementation mirrors interp.DefaultExecHandler with two additions:
 // isolateProcess(&cmd) after construction, and negative-PID signal targeting
 // in the cancellation callback so the entire child process group is killed.
-func processGroupExecHandler(killTimeout time.Duration) interp.ExecHandlerFunc {
+//
+// When sandboxed is set, the command is handed to the Landlock sandbox
+// first (see the sandbox package): the child it starts applies the policy
+// and then becomes the command, so the process group, the stdio, and the
+// cancellation below are unaffected. writableRoot is the directory the
+// command may modify.
+func processGroupExecHandler(killTimeout time.Duration, sandboxed bool, writableRoot string) interp.ExecHandlerFunc {
 	return func(ctx context.Context, args []string) error {
 		hc := interp.HandlerCtx(ctx)
 		path, err := interp.LookPathDir(hc.Dir, hc.Env, args[0])
@@ -55,6 +62,12 @@ func processGroupExecHandler(killTimeout time.Duration) interp.ExecHandlerFunc {
 			Stderr: hc.Stderr,
 		}
 		isolateProcess(&cmd)
+		if sandboxed {
+			if err := sandbox.WrapCmd(&cmd, writableRoot); err != nil {
+				fmt.Fprintln(hc.Stderr, err)
+				return interp.ExitStatus(1)
+			}
+		}
 
 		// Bound how long Wait blocks after the process exits: a detached
 		// descendant holding a stdio pipe open would otherwise hang us

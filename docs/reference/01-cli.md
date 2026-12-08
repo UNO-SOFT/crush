@@ -12,6 +12,7 @@ Run Crush in the current directory. Useful flags:
 | Flag | Description |
 |------|-------------|
 | `--yolo` | Skip all permission prompts. Be very, very careful. |
+| `--i-want-to-die` | Run yolo-mode commands without the [Landlock sandbox](/configuration/permissions) that normally confines their writes |
 | `--debug` | Enable debug logging |
 | `--cwd <path>` | Set the working directory (also keys the shared [workspace](/advanced/sessions)) |
 

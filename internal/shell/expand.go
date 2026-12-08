@@ -118,7 +118,12 @@ func ExpandValueInDir(ctx context.Context, value, dir string, env []string) (str
 				interp.Interactive(false),
 				interp.Env(expand.ListEnviron(env...)),
 				interp.Dir(s.cwd),
-				execHandlerOption(s.blockFuncs, s.coreutils),
+				execHandlerOption(&Options{
+					WorkingDir: s.cwd,
+					BlockFuncs: s.blockFuncs,
+					Coreutils:  s.coreutils,
+					Sandbox:    s.sandbox,
+				}),
 			}
 			if strict {
 				// Match the outer NoUnset: an unset $VAR inside

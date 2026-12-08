@@ -37,6 +37,7 @@ import (
 	"github.com/charmbracelet/crush/internal/permission"
 	"github.com/charmbracelet/crush/internal/projects"
 	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/charmbracelet/crush/internal/sandbox"
 	"github.com/charmbracelet/crush/internal/server"
 	"github.com/charmbracelet/crush/internal/session"
 	"github.com/charmbracelet/crush/internal/skills"
@@ -75,6 +76,7 @@ func init() {
 	rootCmd.PersistentFlags().StringVarP(&clientHost, "host", "H", server.DefaultHost(), "Connect to a specific crush server host (for advanced users)")
 	rootCmd.Flags().BoolP("help", "h", false, "Help")
 	rootCmd.PersistentFlags().CountP("yolo", "y", "Skip permission prompts: -y to stop being asked and block dangerous commands, -yy to allow them too")
+	rootCmd.PersistentFlags().Bool("i-want-to-die", false, "Run yolo-mode bash commands without the Landlock sandbox that normally confines their writes")
 	rootCmd.PersistentFlags().Bool("normal", false, "Ask before running commands that need permission, overriding a yolo or sysadmin default_mode")
 	rootCmd.MarkFlagsMutuallyExclusive("yolo", "normal")
 	rootCmd.PersistentFlags().Bool("clean", false, "Start without reading any config, plugins, skills, context files, custom commands, or saved sessions")
@@ -115,6 +117,10 @@ var rootCmd = &cobra.Command{
 				return err
 			}
 		}
+		// Recorded before any workspace starts, so a workspace server this
+		// process spawns inherits the opt-out through the environment.
+		die, _ := cmd.Flags().GetBool("i-want-to-die")
+		sandbox.SetOptOut(die)
 		return resolveFlagPaths(cmd)
 	},
 	Example: `

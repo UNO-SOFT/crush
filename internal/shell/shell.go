@@ -73,6 +73,7 @@ type Shell struct {
 	blockFuncs []BlockFunc
 	coreutils  CoreutilsMode
 	hardenGit  bool
+	sandbox    bool
 }
 
 // Options for creating a new shell
@@ -90,6 +91,12 @@ type Options struct {
 	// switches off hooks, which approved commands such as `git commit`
 	// should keep.
 	HardenGit bool
+	// Sandbox runs every external command inside a Landlock sandbox (see the
+	// sandbox package): the command may read and execute anything, but it
+	// may only write beneath WorkingDir and the usual temporary and cache
+	// directories. The interactive shell itself is never confined, so its
+	// builtins and redirections keep working as before.
+	Sandbox bool
 }
 
 // NewShell creates a new shell instance with the given options
@@ -128,6 +135,7 @@ func NewShell(opts *Options) *Shell {
 		blockFuncs: opts.BlockFuncs,
 		coreutils:  opts.Coreutils,
 		hardenGit:  opts.HardenGit,
+		sandbox:    opts.Sandbox,
 	}
 }
 
@@ -571,6 +579,7 @@ func (s *Shell) newInterp(stdin io.Reader, stdout, stderr io.Writer) (*interp.Ru
 		BlockFuncs: s.blockFuncs,
 		Coreutils:  s.coreutils,
 		HardenGit:  s.hardenGit,
+		Sandbox:    s.sandbox,
 	}, stdin, stdout, stderr)
 }
 

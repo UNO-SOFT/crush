@@ -236,18 +236,26 @@ func newRunner(opts *Options, stdin io.Reader, stdout, stderr io.Writer) (*inter
 	if opts.HardenGit {
 		env = withGitHardening(env)
 	}
-	return interp.New(
+	runnerOpts := []interp.RunnerOption{
 		interp.StdIO(stdin, stdout, stderr),
 		interp.Interactive(false),
 		interp.Env(expand.ListEnviron(env...)),
 		interp.Dir(opts.WorkingDir),
-		execHandlerOption(opts.BlockFuncs, opts.Coreutils),
-	)
+		execHandlerOption(opts),
+	}
+	if opts.Sandbox {
+		// Redirections are opened by the interpreter itself, inside Crush,
+		// so the kernel policy that confines external commands cannot see
+		// them; hold them to the same write surface instead.
+		runnerOpts = append(runnerOpts, interp.OpenHandler(sandboxOpenHandler(opts.WorkingDir)))
+	}
+	return interp.New(runnerOpts...)
 }
 
 // execHandlerOption returns an interp.RunnerOption that installs the
 // standard Crush middleware chain (builtins, script dispatch, block list)
-// on top of a process-group-isolated base exec handler.
+// on top of a process-group-isolated base exec handler, which also carries
+// the sandbox decision.
 //
 // We use interp.ExecHandler (singular) with a manually-built chain rather
 // than interp.ExecHandlers because the latter always appends
@@ -255,10 +263,10 @@ func newRunner(opts *Options, stdin io.Reader, stdout, stderr io.Writer) (*inter
 // isolation. Without isolation, shells like zsh that set up job control
 // when sourcing framework files can send SIGINT/SIGTERM to Crush's process
 // group and crash the parent.
-func execHandlerOption(blockFuncs []BlockFunc, coreutils CoreutilsMode) interp.RunnerOption {
-	base := processGroupExecHandler(defaultKillTimeout)
+func execHandlerOption(opts *Options) interp.RunnerOption {
+	base := processGroupExecHandler(defaultKillTimeout, opts.Sandbox, opts.WorkingDir)
 	handler := base
-	for _, mw := range slices.Backward(standardHandlers(base, blockFuncs, coreutils)) {
+	for _, mw := range slices.Backward(standardHandlers(base, opts)) {
 		handler = mw(handler)
 	}
 	// ExecHandlers always appends DefaultExecHandler which lacks process
@@ -380,14 +388,14 @@ type execMiddleware = func(next interp.ExecHandlerFunc) interp.ExecHandlerFunc
 // interpreter, `sh -c`, make, a language runtime — is invisible to it. The
 // block list is a guardrail against invoking something dangerous by
 // accident, not a sandbox.
-func standardHandlers(base interp.ExecHandlerFunc, blockFuncs []BlockFunc, coreutils CoreutilsMode) []execMiddleware {
+func standardHandlers(base interp.ExecHandlerFunc, opts *Options) []execMiddleware {
 	handlers := []execMiddleware{
-		blockHandler(blockFuncs),
+		blockHandler(opts.BlockFuncs),
 		builtinHandler(),
-		scriptDispatchHandler(base, blockFuncs, coreutils),
+		scriptDispatchHandler(base, opts),
 		gpgHandler(),
 	}
-	if mw := coreutilsHandler(coreutils); mw != nil {
+	if mw := coreutilsHandler(opts.Coreutils); mw != nil {
 		handlers = append(handlers, mw)
 	}
 	return handlers

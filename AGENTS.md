@@ -50,6 +50,9 @@ internal/
                                    touches rendered as native dialogs and warnings
   skills/                          Skill file discovery and loading
   shell/                           Bash command execution with background job support
+  sandbox/                         Landlock sandbox for yolo-mode bash commands: each external
+                                   command re-execs the binary as "__sandbox-run" to apply a
+                                   read-anything, write-only-in-the-project policy
   event/                           Telemetry (PostHog)
   pubsub/                          Internal pub/sub for cross-component messaging
   filetracker/                     Tracks files touched per session

@@ -16,7 +16,10 @@ import (
 // the process directly. Unlike interp.DefaultExecHandler on Windows, it
 // sets a WaitDelay, so a descendant still holding a stdio pipe open (a Git
 // Bash script's background child, say) cannot block Wait forever.
-func processGroupExecHandler(killTimeout time.Duration) interp.ExecHandlerFunc {
+//
+// The sandbox arguments are unused here: the sandbox needs Landlock, which
+// only Linux has, so the bash tool never asks for one on Windows.
+func processGroupExecHandler(killTimeout time.Duration, sandboxed bool, writableRoot string) interp.ExecHandlerFunc {
 	return func(ctx context.Context, args []string) error {
 		hc := interp.HandlerCtx(ctx)
 		path, err := interp.LookPathDir(hc.Dir, hc.Env, args[0])
