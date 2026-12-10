@@ -1433,6 +1433,23 @@ func (a *sessionAgent) Run(ctx context.Context, call SessionAgentCall) (result *
 	if err != nil && !call.contextOverflowRetried && !a.disableAutoSummarize {
 		var providerErr *fantasy.ProviderError
 		if errors.As(err, &providerErr) && providerErr.IsContextTooLarge() {
+			// A model the catalog left without a window never reaches the
+			// proactive size check, so it overflows the same way every
+			// turn. Learn the limit the provider just stated, for the
+			// retry and for the model resolutions that follow.
+			if largeModel.CatwalkCfg.ContextWindow == 0 && providerErr.ContextMaxTokens > 0 {
+				window := int64(providerErr.ContextMaxTokens)
+				largeModel.CatwalkCfg.ContextWindow = window
+				call.Model.CatwalkCfg.ContextWindow = window
+				if a.cfg != nil {
+					a.cfg.SetModelContextWindow(largeModel.ModelCfg.Provider, largeModel.ModelCfg.Model, window)
+				}
+				slog.Info("Learned the model's context window from a context overflow",
+					"session_id", call.SessionID,
+					"provider", largeModel.ModelCfg.Provider,
+					"model", largeModel.ModelCfg.Model,
+					"context_window", window)
+			}
 			slog.Info("Provider rejected the prompt as too large, compacting and retrying",
 				"session_id", call.SessionID,
 				"used_tokens", providerErr.ContextUsedTokens,
