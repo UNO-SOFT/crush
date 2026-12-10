@@ -74,6 +74,14 @@ var userAgent = fmt.Sprintf("Charm-Crush/%s (https://charm.land/crush)", version
 // reasons) instead of completing it. Details are filled in per turn.
 const providerStoppedTurnMessage = "Provider stopped the response"
 
+// The banner recorded on the step a context-too-large error cut short. The
+// request is compacted and replayed against the shorter transcript, so the
+// banner explains why the answer above it is missing.
+const (
+	contextOverflowErrorTitle  = "Context limit exceeded"
+	contextOverflowErrorDetail = "The conversation outgrew the model's context window. Compacting it and retrying the request."
+)
+
 // Used to remove <think> tags from generated titles.
 var (
 	thinkTagRegex       = regexp.MustCompile(`(?s)<think>.*?</think>`)
@@ -157,6 +165,10 @@ type SessionAgentCall struct {
 	// resumed marks a call re-queued after auto-compaction cut its turn
 	// short. Prompt stays the user's request; modelPrompt adds the note.
 	resumed bool
+	// contextOverflowRetried marks a call re-queued because the provider
+	// rejected its prompt as too large. A retried call that overflows
+	// again reports the error instead of compacting in a loop.
+	contextOverflowRetried bool
 }
 
 // modelPrompt is the prompt text the model and the transcript see.
@@ -1411,6 +1423,34 @@ func (a *sessionAgent) Run(ctx context.Context, call SessionAgentCall) (result *
 		}
 	}
 
+	// A provider that rejects the prompt as too large fails every retry of
+	// the same request the same way, leaving the session stuck. Compact the
+	// transcript and run the request again once, reusing the proactive
+	// continuation below. The error is kept so it can still be reported when
+	// compaction does not happen: a PreCompact hook blocks it, or automatic
+	// summarization is turned off.
+	var contextOverflowErr error
+	if err != nil && !call.contextOverflowRetried && !a.disableAutoSummarize {
+		var providerErr *fantasy.ProviderError
+		if errors.As(err, &providerErr) && providerErr.IsContextTooLarge() {
+			slog.Info("Provider rejected the prompt as too large, compacting and retrying",
+				"session_id", call.SessionID,
+				"used_tokens", providerErr.ContextUsedTokens,
+				"max_tokens", providerErr.ContextMaxTokens)
+			contextOverflowErr = err
+			err = nil
+			shouldSummarize = true
+			call.contextOverflowRetried = true
+			if currentAssistant != nil {
+				currentAssistant.FinishThinking()
+				currentAssistant.AddFinish(message.FinishReasonError, contextOverflowErrorTitle, contextOverflowErrorDetail)
+				if updateErr := a.messages.Update(cleanupCtx, *currentAssistant); updateErr != nil {
+					return nil, updateErr
+				}
+			}
+		}
+	}
+
 	if err != nil {
 		isCancelErr := errors.Is(err, context.Canceled)
 		slog.Info("Agent stream returned error",
@@ -1491,9 +1531,11 @@ func (a *sessionAgent) Run(ctx context.Context, call SessionAgentCall) (result *
 		return nil, err
 	}
 
-	// A turn cut short for compaction with tool calls still pending is
-	// continued by a queued follow-up, which replies and fires TurnEnd
-	// when it actually finishes.
+	// A turn cut short for compaction is continued by a queued follow-up,
+	// which replies and fires TurnEnd when it actually finishes. That is the
+	// case both when tool calls are still pending (the proactive threshold)
+	// and when a context-too-large error cut the request before it produced
+	// anything (the reactive retry).
 	continued := false
 	if shouldSummarize {
 		a.activeRequests.Del(call.SessionID)
@@ -1503,9 +1545,20 @@ func (a *sessionAgent) Run(ctx context.Context, call SessionAgentCall) (result *
 			// Uncompacted, the next step would only hit the limit
 			// again, so the turn ends here.
 			slog.Info("PreCompact hook blocked compaction", "session_id", call.SessionID)
+			if contextOverflowErr != nil {
+				// The request has nothing to show for itself, so end
+				// the turn on the error that stopped it.
+				if channelErrorReplyWanted(call.Channel, contextOverflowErr) {
+					a.sendChannelReply(ctx, call,
+						"Something went wrong while handling your message. Please try again.",
+						completedToolCalls.Copy())
+				}
+				a.fireTurnHook(context.WithoutCancel(ctx), call, turnEndEvent(contextOverflowErr, currentAssistant))
+				return nil, contextOverflowErr
+			}
 		case summarizeErr != nil:
 			return nil, summarizeErr
-		case len(currentAssistant.ToolCalls()) > 0:
+		case contextOverflowErr != nil, currentAssistant != nil && len(currentAssistant.ToolCalls()) > 0:
 			existing, _ := a.messageQueue.Get(call.SessionID)
 			call.resumed = true
 			// The continuation is a new message, not the report.
