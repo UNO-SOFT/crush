@@ -61,8 +61,19 @@ func (w Workspace) BwrapArgs(exe string, argv []string) []string {
 		"--chdir", w.Root,
 		"--setenv", bwrapEnv, w.Root,
 	}
+	cd, err := os.UserConfigDir()
+	if err == nil {
+		cd = filepath.Join(cd, "crush")
+	}
 	for _, dir := range w.bwrapBinds() {
 		args = append(args, "--bind", dir, dir)
+		if cd != "" && dir == cd {
+			cd = ""
+		}
+	}
+	if cd != "" {
+		os.MkdirAll(cd, 0750)
+		args = append(args, "--ro-bind", cd, cd)
 	}
 	args = append(args, "--", exe)
 	return append(args, argv...)
