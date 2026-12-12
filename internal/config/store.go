@@ -609,6 +609,74 @@ func (s *ConfigStore) pinPreferredModelLocked(modelType SelectedModelType, model
 	s.overrides.Models[modelType] = model
 }
 
+// SetModelContextWindow records a context window a provider reported for a
+// model, in memory only. A model the catalog left without a window is
+// learned this way when a request fails as too large, so later turns reach
+// the proactive size check instead of overflowing again. An already known
+// window is never overwritten. It reports whether a model was updated.
+func (s *ConfigStore) SetModelContextWindow(providerID, modelID string, window int64) bool {
+	if providerID == "" || modelID == "" || window <= 0 {
+		return false
+	}
+	cfg := s.Config()
+	if cfg.Providers == nil {
+		return false
+	}
+	if p, ok := cfg.Providers.Get(providerID); !ok || !hasUnknownContextWindow(p, modelID) {
+		return false
+	}
+
+	updated := false
+	s.mutateInMemory(func(c *Config) {
+		if c.Providers == nil {
+			return
+		}
+		p, ok := c.Providers.Get(providerID)
+		if !ok {
+			return
+		}
+		var changed bool
+		p.Models, changed = fillUnknownContextWindow(p.Models, modelID, window)
+		updated = updated || changed
+		p.ChatGPTModels, changed = fillUnknownContextWindow(p.ChatGPTModels, modelID, window)
+		updated = updated || changed
+		p.GrokModels, changed = fillUnknownContextWindow(p.GrokModels, modelID, window)
+		updated = updated || changed
+		if updated {
+			c.Providers.Set(providerID, p)
+		}
+	})
+	return updated
+}
+
+// hasUnknownContextWindow reports whether modelID sits in one of the
+// provider's model catalogs without a context window recorded.
+func hasUnknownContextWindow(p ProviderConfig, modelID string) bool {
+	for _, models := range [][]catwalk.Model{p.Models, p.ChatGPTModels, p.GrokModels} {
+		for i := range models {
+			if models[i].ID == modelID && models[i].ContextWindow == 0 {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// fillUnknownContextWindow returns models with modelID's missing context
+// window filled in. The slice is copied rather than edited in place
+// because a published Config shares its model slices with readers.
+func fillUnknownContextWindow(models []catwalk.Model, modelID string, window int64) ([]catwalk.Model, bool) {
+	for i := range models {
+		if models[i].ID != modelID || models[i].ContextWindow != 0 {
+			continue
+		}
+		out := slices.Clone(models)
+		out[i].ContextWindow = window
+		return out, true
+	}
+	return models, false
+}
+
 // RemoveConfigField removes a key from the config file for the given scope.
 // After a successful write, it automatically reloads config to keep in-memory
 // state fresh.
