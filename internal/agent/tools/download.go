@@ -13,9 +13,9 @@ import (
 	"time"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/filepathext"
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/filepathext"
+	"github.com/UNO-SOFT/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/permission"
 )
 
 type DownloadParams struct {

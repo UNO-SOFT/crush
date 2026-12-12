@@ -3,8 +3,8 @@ package tools
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/shell"
 	"github.com/stretchr/testify/require"
 )
 

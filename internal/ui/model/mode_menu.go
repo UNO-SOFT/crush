@@ -5,10 +5,10 @@ import (
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/ui/dialog"
-	"github.com/charmbracelet/crush/internal/ui/util"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/ui/util"
 )
 
 // modeMenuAvailable reports whether the mode menu can open: modes only

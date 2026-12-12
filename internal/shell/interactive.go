@@ -6,7 +6,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/charmbracelet/crush/internal/csync"
+	"github.com/UNO-SOFT/crush/internal/csync"
 )
 
 // Interactive session limits.

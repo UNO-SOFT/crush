@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"charm.land/catwalk/v3/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/discover"
+	"github.com/UNO-SOFT/crush/internal/discover"
 )
 
 // discoveryProbeTimeout bounds the inline probe of a provider that has no

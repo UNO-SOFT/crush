@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/lock"
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/lock"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 	"github.com/stretchr/testify/require"
 )
 

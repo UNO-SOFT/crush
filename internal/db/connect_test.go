@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/lock"
+	"github.com/UNO-SOFT/crush/internal/lock"
 	"github.com/stretchr/testify/require"
 )
 

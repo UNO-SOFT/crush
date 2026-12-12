@@ -4,11 +4,11 @@ import (
 	"time"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/ui/anim"
-	"github.com/charmbracelet/crush/internal/ui/common"
-	"github.com/charmbracelet/crush/internal/ui/list"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/ui/anim"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/ui/list"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 )
 
 // PendingAssistantID is the placeholder spinner's id.

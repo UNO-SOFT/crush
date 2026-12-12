@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
 	"github.com/stretchr/testify/require"
 )
 

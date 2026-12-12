@@ -3,9 +3,9 @@ package backend
 import (
 	"context"
 
-	"github.com/charmbracelet/crush/internal/proto"
-	"github.com/charmbracelet/crush/internal/shell"
-	"github.com/charmbracelet/crush/internal/terminal"
+	"github.com/UNO-SOFT/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/terminal"
 )
 
 // RespondTerminal resolves a terminal call the agent forwarded to

@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/permission"
 )
 
 // askOutside asks the session for permission to act on a path outside the

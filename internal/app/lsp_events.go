@@ -5,9 +5,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/lsp"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/csync"
+	"github.com/UNO-SOFT/crush/internal/lsp"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 )
 
 // LSPEventType represents the type of LSP event

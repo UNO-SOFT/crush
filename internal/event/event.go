@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/version"
+	"github.com/UNO-SOFT/crush/internal/version"
 	"github.com/posthog/posthog-go"
 )
 

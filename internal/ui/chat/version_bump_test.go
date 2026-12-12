@@ -4,11 +4,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/ui/attachments"
-	"github.com/charmbracelet/crush/internal/ui/list"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/ui/attachments"
+	"github.com/UNO-SOFT/crush/internal/ui/list"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 	"github.com/stretchr/testify/require"
 )
 

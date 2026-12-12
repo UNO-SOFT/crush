@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/event"
+	"github.com/UNO-SOFT/crush/internal/event"
 )
 
 func (a *sessionAgent) eventPromptSent(sessionID string, model Model) {

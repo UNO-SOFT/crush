@@ -8,7 +8,7 @@ import (
 
 	"charm.land/fantasy"
 
-	"github.com/charmbracelet/crush/internal/agent/tools"
+	"github.com/UNO-SOFT/crush/internal/agent/tools"
 )
 
 // subAgentBackgroundAfter is how long a blocking subagent tool call runs in

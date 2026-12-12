@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/config"
 )
 
 // cleanDir is the scratch directory a --clean start keeps its config and

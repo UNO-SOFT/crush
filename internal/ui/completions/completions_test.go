@@ -8,7 +8,7 @@ import (
 
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/colorprofile"
-	"github.com/charmbracelet/crush/internal/ui/list"
+	"github.com/UNO-SOFT/crush/internal/ui/list"
 	"github.com/sahilm/fuzzy"
 	"github.com/stretchr/testify/require"
 )

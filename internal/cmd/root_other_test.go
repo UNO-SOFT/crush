@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/server"
+	"github.com/UNO-SOFT/crush/internal/server"
 	"github.com/stretchr/testify/require"
 )
 

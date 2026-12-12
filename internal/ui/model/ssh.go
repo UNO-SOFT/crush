@@ -3,10 +3,10 @@ package model
 import (
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/charmbracelet/crush/internal/sshaskpass"
-	"github.com/charmbracelet/crush/internal/ui/dialog"
-	"github.com/charmbracelet/crush/internal/ui/notification"
-	"github.com/charmbracelet/crush/internal/ui/util"
+	"github.com/UNO-SOFT/crush/internal/sshaskpass"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/ui/notification"
+	"github.com/UNO-SOFT/crush/internal/ui/util"
 )
 
 // handleSSHPrompt routes an SSH askpass request: a passive security key

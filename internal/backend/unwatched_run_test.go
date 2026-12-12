@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/app"
-	"github.com/charmbracelet/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/app"
+	"github.com/UNO-SOFT/crush/internal/permission"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 )

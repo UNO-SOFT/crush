@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/permission/testutil"
+	"github.com/UNO-SOFT/crush/internal/permission/testutil"
 	"github.com/stretchr/testify/require"
 )
 

@@ -6,9 +6,9 @@ import (
 	"charm.land/bubbles/v2/viewport"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/agent/tools"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/agent/tools"
+	"github.com/UNO-SOFT/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 

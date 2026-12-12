@@ -7,10 +7,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/logout"
-	"github.com/charmbracelet/crush/internal/ui/keyhint"
-	"github.com/charmbracelet/crush/internal/workspace"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/logout"
+	"github.com/UNO-SOFT/crush/internal/ui/keyhint"
+	"github.com/UNO-SOFT/crush/internal/workspace"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/spf13/cobra"
 )

@@ -155,12 +155,12 @@ Or, download it:
 - [Packages][releases] are available in Debian and RPM formats
 - [Binaries][releases] are available for Linux, macOS, Windows, FreeBSD, OpenBSD, and NetBSD
 
-[releases]: https://github.com/charmbracelet/crush/releases
+[releases]: https://github.com/UNO-SOFT/crush/releases
 
 Or just install it with Go:
 
 ```
-go install github.com/charmbracelet/crush@latest
+go install github.com/UNO-SOFT/crush@latest
 ```
 
 On illumos (OpenIndiana, OmniOS), the command above works as-is. Only native
@@ -169,5 +169,5 @@ the terminal bell still work. On Oracle Solaris, add `-tags sqlite3_dotlk` so
 the local database uses dot-file locking:
 
 ```
-go install -tags sqlite3_dotlk github.com/charmbracelet/crush@latest
+go install -tags sqlite3_dotlk github.com/UNO-SOFT/crush@latest
 ```

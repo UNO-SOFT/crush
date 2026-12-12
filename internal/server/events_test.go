@@ -5,14 +5,14 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/agent/notify"
-	"github.com/charmbracelet/crush/internal/agent/tools"
-	"github.com/charmbracelet/crush/internal/agent/tools/mcp"
-	"github.com/charmbracelet/crush/internal/app"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/proto"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/skills"
+	"github.com/UNO-SOFT/crush/internal/agent/notify"
+	"github.com/UNO-SOFT/crush/internal/agent/tools"
+	"github.com/UNO-SOFT/crush/internal/agent/tools/mcp"
+	"github.com/UNO-SOFT/crush/internal/app"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/skills"
 	"github.com/stretchr/testify/require"
 )
 

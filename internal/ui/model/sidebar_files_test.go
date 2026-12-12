@@ -4,8 +4,8 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/charmbracelet/crush/internal/history"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/history"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 	"github.com/stretchr/testify/require"
 )
 

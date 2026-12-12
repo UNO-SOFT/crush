@@ -15,7 +15,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/shell"
 )
 
 func init() {

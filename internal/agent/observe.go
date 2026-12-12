@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/agent/notify"
-	"github.com/charmbracelet/crush/internal/compaction"
-	"github.com/charmbracelet/crush/internal/log"
-	"github.com/charmbracelet/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/agent/notify"
+	"github.com/UNO-SOFT/crush/internal/compaction"
+	"github.com/UNO-SOFT/crush/internal/log"
+	"github.com/UNO-SOFT/crush/internal/message"
 )
 
 const (

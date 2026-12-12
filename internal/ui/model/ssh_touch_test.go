@@ -3,10 +3,10 @@ package model
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/sshaskpass"
-	"github.com/charmbracelet/crush/internal/ui/dialog"
-	"github.com/charmbracelet/crush/internal/workspace"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/sshaskpass"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/workspace"
 	"github.com/stretchr/testify/require"
 )
 

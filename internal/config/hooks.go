@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/charmbracelet/crush/internal/hooks"
+	"github.com/UNO-SOFT/crush/internal/hooks"
 )
 
 // ValidateHooks normalizes event names and checks that every configured

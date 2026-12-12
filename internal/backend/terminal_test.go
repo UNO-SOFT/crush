@@ -3,7 +3,7 @@ package backend
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/terminal"
+	"github.com/UNO-SOFT/crush/internal/terminal"
 	"github.com/stretchr/testify/require"
 )
 

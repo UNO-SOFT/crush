@@ -5,9 +5,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/compaction"
-	"github.com/charmbracelet/crush/internal/db"
-	"github.com/charmbracelet/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/compaction"
+	"github.com/UNO-SOFT/crush/internal/db"
+	"github.com/UNO-SOFT/crush/internal/session"
 	"github.com/stretchr/testify/require"
 )
 

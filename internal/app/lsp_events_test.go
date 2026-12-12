@@ -6,7 +6,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/lsp"
+	"github.com/UNO-SOFT/crush/internal/lsp"
 	"github.com/stretchr/testify/require"
 )
 

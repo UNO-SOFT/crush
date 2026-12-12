@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/charmbracelet/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
 	"mvdan.cc/sh/v3/interp"
 )
 

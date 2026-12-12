@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/ui/list"
+	"github.com/UNO-SOFT/crush/internal/ui/list"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/require"
 )

@@ -7,7 +7,7 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/charmbracelet/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
 	"github.com/spf13/cobra"
 )
 

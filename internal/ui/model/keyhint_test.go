@@ -6,10 +6,10 @@ import (
 
 	"charm.land/bubbles/v2/help"
 	"charm.land/bubbles/v2/key"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/ui/attachments"
-	"github.com/charmbracelet/crush/internal/ui/keyhint"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/ui/attachments"
+	"github.com/UNO-SOFT/crush/internal/ui/keyhint"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/require"
 )

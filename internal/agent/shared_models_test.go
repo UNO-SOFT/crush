@@ -11,8 +11,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/agent/prompt"
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/agent/prompt"
+	"github.com/UNO-SOFT/crush/internal/config"
 	"github.com/stretchr/testify/require"
 )
 

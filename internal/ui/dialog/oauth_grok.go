@@ -6,9 +6,9 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/catwalk/v3/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/oauth/grok"
-	"github.com/charmbracelet/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/oauth/grok"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
 )
 
 // NewOAuthGrok creates an OAuth dialog for signing in with a Grok

@@ -6,8 +6,8 @@ import (
 	"log/slog"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/agent/tools"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/agent/tools"
+	"github.com/UNO-SOFT/crush/internal/shell"
 )
 
 // maxToolResultBytes bounds the text any single tool result may place in

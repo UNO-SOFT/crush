@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
 	"github.com/stretchr/testify/require"
 )
 

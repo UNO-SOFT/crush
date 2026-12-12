@@ -15,8 +15,8 @@ import (
 
 	"charm.land/catwalk/v3/pkg/catwalk"
 	"charm.land/catwalk/v3/pkg/embedded"
-	"github.com/charmbracelet/crush/internal/agent/hyper"
-	"github.com/charmbracelet/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/agent/hyper"
+	"github.com/UNO-SOFT/crush/internal/fsext"
 	"github.com/charmbracelet/x/etag"
 )
 

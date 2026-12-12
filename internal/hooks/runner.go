@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/mcpname"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/mcpname"
+	"github.com/UNO-SOFT/crush/internal/shell"
 )
 
 // abandonGrace is how long runOne waits after ctx cancellation for the

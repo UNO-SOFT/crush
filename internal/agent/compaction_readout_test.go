@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/compaction"
+	"github.com/UNO-SOFT/crush/internal/compaction"
 	"github.com/stretchr/testify/require"
 )
 

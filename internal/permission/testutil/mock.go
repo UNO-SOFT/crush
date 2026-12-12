@@ -3,8 +3,8 @@ package testutil
 import (
 	"context"
 
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 )
 
 // MockPermissionService implements permission.Service for testing. It always

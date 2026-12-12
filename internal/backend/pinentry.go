@@ -1,8 +1,8 @@
 package backend
 
 import (
-	"github.com/charmbracelet/crush/internal/pinentry"
-	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/proto"
 )
 
 // AnswerPinentry resolves the pending integrated pinentry prompt with

@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/compaction"
-	"github.com/charmbracelet/crush/internal/db"
+	"github.com/UNO-SOFT/crush/internal/compaction"
+	"github.com/UNO-SOFT/crush/internal/db"
 )
 
 // Service persists the memory ledger for a session.

@@ -12,7 +12,7 @@ import (
 	"charm.land/fantasy"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/config"
 )
 
 // resolveModelOverride turns the dispatch tool's model-override params into

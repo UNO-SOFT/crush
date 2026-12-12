@@ -9,11 +9,11 @@ import (
 	"os/signal"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/login"
-	"github.com/charmbracelet/crush/internal/oauth/copilot"
-	"github.com/charmbracelet/crush/internal/ui/keyhint"
-	"github.com/charmbracelet/crush/internal/workspace"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/login"
+	"github.com/UNO-SOFT/crush/internal/oauth/copilot"
+	"github.com/UNO-SOFT/crush/internal/ui/keyhint"
+	"github.com/UNO-SOFT/crush/internal/workspace"
 	"github.com/spf13/cobra"
 )
 

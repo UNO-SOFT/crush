@@ -13,7 +13,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 	"github.com/google/uuid"
 )
 

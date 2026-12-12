@@ -5,8 +5,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/charmbracelet/crush/internal/proto"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 )
 
 // maxHostThemeBody bounds the body of a host theme request. A complete

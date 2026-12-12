@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/charmbracelet/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
 )
 
 func main() {

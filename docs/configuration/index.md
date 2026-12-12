@@ -347,7 +347,7 @@ to Bash-based config.
 }
 ```
 
-For a full reference, See the [JSON schema](https://github.com/charmbracelet/crush/blob/main/schema.json).
+For a full reference, See the [JSON schema](https://github.com/UNO-SOFT/crush/blob/main/schema.json).
 
 In JSON, only selected string fields (API keys, URLs, MCP/LSP commands and args,
 headers) are shell-expanded at load time. In `crushrc` there's no such list —

@@ -3,7 +3,7 @@ package proto
 import (
 	"encoding/json"
 
-	"github.com/charmbracelet/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/permission"
 )
 
 // PermissionModeToProto converts an internal permission.PermissionMode to the

@@ -6,8 +6,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/env"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/env"
+	"github.com/UNO-SOFT/crush/internal/shell"
 )
 
 // resolveTimeout bounds how long a single ResolveValue call may spend

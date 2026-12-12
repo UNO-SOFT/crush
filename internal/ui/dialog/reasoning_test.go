@@ -7,7 +7,7 @@ import (
 	"charm.land/bubbles/v2/help"
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/textinput"
-	"github.com/charmbracelet/crush/internal/ui/list"
+	"github.com/UNO-SOFT/crush/internal/ui/list"
 	"github.com/stretchr/testify/require"
 )
 

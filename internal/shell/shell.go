@@ -21,7 +21,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/charmbracelet/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
 	"github.com/charmbracelet/x/exp/slice"
 	"mvdan.cc/sh/v3/expand"
 	"mvdan.cc/sh/v3/interp"

@@ -17,8 +17,8 @@ import (
 
 	"charm.land/catwalk/v3/pkg/catwalk"
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/agent/hyper"
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/agent/hyper"
+	"github.com/UNO-SOFT/crush/internal/config"
 	brrr "github.com/molecule-man/go-brrr"
 	"github.com/stretchr/testify/require"
 )

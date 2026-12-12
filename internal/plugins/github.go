@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/version"
+	"github.com/UNO-SOFT/crush/internal/version"
 )
 
 const (

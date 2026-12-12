@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/charmbracelet/crush/internal/home"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/home"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 )
 
 // Manager owns per-workspace skill discovery state: the latest discovery

@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"path/filepath"
 
-	"github.com/charmbracelet/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/fsext"
 )
 
 // TrustedRoots returns physical skills roots, dropping project roots that lead outside projectDir; call it once at load.

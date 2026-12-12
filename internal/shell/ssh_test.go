@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/sshaskpass"
+	"github.com/UNO-SOFT/crush/internal/sshaskpass"
 	"github.com/stretchr/testify/require"
 )
 

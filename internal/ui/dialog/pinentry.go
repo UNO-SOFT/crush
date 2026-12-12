@@ -5,8 +5,8 @@ import (
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/pinentry"
-	"github.com/charmbracelet/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 

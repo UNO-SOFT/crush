@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/charmbracelet/crush/internal/hooks"
-	"github.com/charmbracelet/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/hooks"
+	"github.com/UNO-SOFT/crush/internal/message"
 )
 
 // ErrCompactionBlocked is returned by Summarize when a PreCompact hook

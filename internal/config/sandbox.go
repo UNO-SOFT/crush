@@ -4,7 +4,7 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/charmbracelet/crush/internal/home"
+	"github.com/UNO-SOFT/crush/internal/home"
 )
 
 // RWDirs returns the directories the user asked a --workspace confined Crush

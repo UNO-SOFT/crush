@@ -3,8 +3,8 @@ package agent
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/csync"
+	"github.com/UNO-SOFT/crush/internal/proto"
 	"github.com/stretchr/testify/require"
 )
 

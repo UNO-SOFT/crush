@@ -1,8 +1,8 @@
 package server
 
 import (
-	"github.com/charmbracelet/crush/internal/apigen"
-	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/apigen"
+	"github.com/UNO-SOFT/crush/internal/proto"
 )
 
 // endpoints is the single source of truth for the v1 API: every entry

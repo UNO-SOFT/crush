@@ -16,7 +16,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/charlievieth/fastwalk"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 	"gopkg.in/yaml.v3"
 )
 

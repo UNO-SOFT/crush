@@ -1,8 +1,8 @@
 package dialog
 
 import (
-	"github.com/charmbracelet/crush/internal/ui/common"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 )
 
 // SkillsTogglesID is the identifier for the skills toggles dialog.

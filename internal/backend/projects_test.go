@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/projects"
+	"github.com/UNO-SOFT/crush/internal/projects"
 	"github.com/stretchr/testify/require"
 )
 

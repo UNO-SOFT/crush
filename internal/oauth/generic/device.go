@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 )
 
 // pollInterval is the RFC 8628 interval used when the server does not

@@ -6,8 +6,8 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/charmbracelet/crush/internal/oauth"
-	"github.com/charmbracelet/crush/internal/oauth/callback"
+	"github.com/UNO-SOFT/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/oauth/callback"
 )
 
 // The redirect URI must be a loopback address on a port OpenAI's

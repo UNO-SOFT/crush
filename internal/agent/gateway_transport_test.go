@@ -6,10 +6,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/httpx"
-	"github.com/charmbracelet/crush/internal/log"
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/httpx"
+	"github.com/UNO-SOFT/crush/internal/log"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 	"github.com/stretchr/testify/require"
 )
 

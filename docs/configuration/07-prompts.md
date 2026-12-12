@@ -82,14 +82,14 @@ the other sessions in that directory first.
 Start from the prompt you are replacing rather than a blank file:
 [coder][coder], [task][task], [plan][plan], [summary][summary], [title][title],
 [initialize][initialize]. They all live in
-[`internal/agent/templates`](https://github.com/charmbracelet/crush/tree/main/internal/agent/templates).
+[`internal/agent/templates`](https://github.com/UNO-SOFT/crush/tree/main/internal/agent/templates).
 
-[coder]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/coder.md.tpl
-[task]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/task.md.tpl
-[plan]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/plan.md.tpl
-[summary]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/summary.md
-[title]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/title.md
-[initialize]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/initialize.md.tpl
+[coder]: https://github.com/UNO-SOFT/crush/blob/main/internal/agent/templates/coder.md.tpl
+[task]: https://github.com/UNO-SOFT/crush/blob/main/internal/agent/templates/task.md.tpl
+[plan]: https://github.com/UNO-SOFT/crush/blob/main/internal/agent/templates/plan.md.tpl
+[summary]: https://github.com/UNO-SOFT/crush/blob/main/internal/agent/templates/summary.md
+[title]: https://github.com/UNO-SOFT/crush/blob/main/internal/agent/templates/title.md
+[initialize]: https://github.com/UNO-SOFT/crush/blob/main/internal/agent/templates/initialize.md.tpl
 
 The `coder`, `task`, `plan`, and `initialize` prompts are Go templates. Your file
 replaces the built-in one completely, so anything the built-in asked for is gone

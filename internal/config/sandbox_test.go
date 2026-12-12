@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/home"
-	"github.com/charmbracelet/crush/internal/sandbox"
+	"github.com/UNO-SOFT/crush/internal/home"
+	"github.com/UNO-SOFT/crush/internal/sandbox"
 	"github.com/stretchr/testify/require"
 )
 

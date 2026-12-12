@@ -11,7 +11,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/jq"
+	"github.com/UNO-SOFT/crush/internal/jq"
 )
 
 // eventConverter holds the last JSON event until a successor or EOF resolves its finality.
