@@ -1017,3 +1017,51 @@ func TestPermissionService_PromptGranted(t *testing.T) {
 		require.Zero(t, called)
 	})
 }
+
+// TestConfinedModeCannotChange pins the promise --workspace makes: the
+// Landlock policy is fixed for the life of the process, so the permission mode
+// cannot follow it. The startup mode still gets through.
+func TestConfinedModeCannotChange(t *testing.T) {
+	restore := confined
+	t.Cleanup(func() { confined = restore })
+	confined = func() bool { return true }
+
+	svc := NewPermissionService(t.TempDir(), nil, nil)
+	svc.SetPermissionMode(PermissionModeNormal) // the startup mode
+
+	svc.SetPermissionMode(PermissionModeSysadmin)
+	require.Equal(t, PermissionModeNormal, svc.PermissionMode(), "a confined Crush keeps its startup mode")
+
+	confined = restore
+	svc.SetPermissionMode(PermissionModeSysadmin)
+	require.Equal(t, PermissionModeSysadmin, svc.PermissionMode(), "an unconfined Crush switches freely")
+}
+
+// TestConfinedRequestsAreGrantedWithoutAsking pins the other half of the
+// promise: a request is answered by the policy, so the user is never asked
+// about something the kernel has already decided.
+func TestConfinedRequestsAreGrantedWithoutAsking(t *testing.T) {
+	restore := confined
+	t.Cleanup(func() { confined = restore })
+	confined = func() bool { return true }
+
+	svc := NewPermissionService(t.TempDir(), nil, nil)
+	svc.SetPermissionMode(PermissionModeNormal) // normal mode still asks
+	requests := svc.Subscribe(t.Context())
+
+	granted, err := svc.Request(t.Context(), CreatePermissionRequest{
+		SessionID:  "session",
+		ToolCallID: "call",
+		ToolName:   "write",
+		Action:     "write",
+		Path:       "/etc/passwd",
+	})
+	require.NoError(t, err)
+	require.True(t, granted, "a confined Crush grants instead of asking")
+
+	select {
+	case req := <-requests:
+		t.Fatalf("a confined Crush must not prompt, got a request for %q", req.Payload.Description)
+	default:
+	}
+}

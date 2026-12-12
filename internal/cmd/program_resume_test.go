@@ -60,3 +60,25 @@ func TestResumeCommand(t *testing.T) {
 		"yolo and channels are dropped",
 	)
 }
+
+// TestResumeCommandKeepsTheSandbox covers the terminal restart of a confined
+// Crush: the terminal starts it without the original command line, so the
+// workspace and the mechanism that confines it have to be carried along.
+func TestResumeCommandKeepsTheSandbox(t *testing.T) {
+	origArgs, origHost := os.Args, clientHost
+	t.Cleanup(func() { os.Args, clientHost = origArgs, origHost })
+	os.Args = []string{"crush"}
+	clientHost = server.DefaultHost()
+
+	root := t.TempDir()
+	c := &cobra.Command{}
+	c.Flags().String("workspace", "", "")
+	c.Flags().Bool("bwrap", false, "")
+	require.NoError(t, c.Flags().Parse([]string{"--workspace", root}))
+	require.Equal(t, []string{"crush", "--workspace", root}, resumeCommand(c),
+		"a resumed Crush stays confined to the same workspace")
+
+	require.NoError(t, c.Flags().Parse([]string{"--workspace", root, "--bwrap"}))
+	require.Equal(t, []string{"crush", "--workspace", root, "--bwrap"}, resumeCommand(c),
+		"a resumed Crush keeps the sandbox it was asked for")
+}

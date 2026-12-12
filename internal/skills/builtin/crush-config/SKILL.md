@@ -287,11 +287,13 @@ option reset <list-key>    # clear a list option back to empty
   10) are in seconds. The env vars `CRUSH_CLIENT_SERVER`,
   `CRUSH_SERVER_READY_TIMEOUT`, `CRUSH_SERVER_IDLE_TIMEOUT`, and
   `CRUSH_SERVER_DETACH_GRACE` take priority when set.
-- **List keys** (singular, one value per call, repeatable): `context-path`,
-  `global-context-path`, `skill-path`, `global-skill-path`, `disable-skill`.
-  `global-skill-path` replaces the default global skill dirs (e.g. to skip
-  `~/.claude/skills`). Use `option reset <key>`
-  to wipe inherited values (e.g. after `source`).
+- **List keys** (singular, one value per call, repeatable): `rwdir`,
+  `context-path`, `global-context-path`, `skill-path`, `global-skill-path`,
+  `disable-skill`. `global-skill-path` replaces the default global skill dirs
+  (e.g. to skip `~/.claude/skills`). `rwdir` adds a directory a `--workspace`
+  confined Crush may write in, and is honored from the global config only,
+  since a project must not be able to widen the sandbox. Use `option reset
+  <key>` to wipe inherited values (e.g. after `source`).
 
 ```bash
 option progress false
@@ -472,6 +474,7 @@ The `$schema` property enables IDE autocomplete but is optional.
 | `permissions allow view ls`          | `permissions.allowed_tools = ["view","ls"]`            |
 | `permissions deny bash`              | `options.disabled_tools = ["bash"]`                    |
 | `option skill-path ./skills`         | `options.skills_paths = ["./skills"]`                  |
+| `option rwdir ~/.npm`                | `options.rw_dirs = ["~/.npm"]`                         |
 | `option metrics false`               | `options.disable_metrics = true`                       |
 | `option request-timeout 300`          | `options.request_timeout = 300`                        |
 | `option max-background-jobs 200`     | `options.max_background_jobs = 200`                    |

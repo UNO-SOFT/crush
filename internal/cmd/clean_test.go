@@ -14,6 +14,7 @@ func TestStartClean(t *testing.T) {
 	for _, key := range []string{
 		"CRUSH_CLEAN", "CRUSH_GLOBAL_CONFIG", "CRUSH_GLOBAL_DATA", "CRUSH_CACHE_DIR",
 		"CRUSH_SKILLS_DIR", "CRUSH_DATA_DIR", "CRUSH_CLIENT_SERVER", "CRUSH_CLEAN_LOGINS",
+		cleanDirEnv,
 	} {
 		t.Setenv(key, "/real/user/dir")
 	}
@@ -35,6 +36,20 @@ func TestStartClean(t *testing.T) {
 		require.True(t, filepath.IsLocal(rel), "%s is in the scratch directory", path)
 	}
 	require.Equal(t, []string{filepath.Join(cleanDir, "skills")}, config.GlobalSkillsDirs(nil))
+}
+
+// TestStartCleanAfterReExec covers the scratch directory of a Crush that
+// replaced its process, as the bubblewrap sandbox does: it adopts the one
+// already in the environment, because a second one would sit outside the
+// directories its sandbox allows it to write.
+func TestStartCleanAfterReExec(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("CRUSH_CLEAN", "true")
+	t.Setenv(cleanDirEnv, dir)
+	t.Cleanup(func() { cleanDir = "" })
+
+	require.NoError(t, startClean())
+	require.Equal(t, dir, cleanDir, "the re-execed Crush adopts the scratch directory it was given")
 }
 
 func TestCleanConflicts(t *testing.T) {

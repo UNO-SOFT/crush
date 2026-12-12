@@ -14,6 +14,7 @@ import (
 	"github.com/charmbracelet/crush/internal/config"
 	"github.com/charmbracelet/crush/internal/mcpname"
 	"github.com/charmbracelet/crush/internal/message"
+	"github.com/charmbracelet/crush/internal/permission"
 )
 
 // channelReplyTimeout bounds the auto-reply tool call so a wedged MCP
@@ -235,8 +236,12 @@ func autoReplyDelivered(reply *config.MCPChannelReply, channel string, completed
 
 // skipsPermissionPrompts reports whether tool calls are being auto-approved
 // rather than put in front of the user, which is what makes an
-// auto-discovered reply route safe to use unasked.
+// auto-discovered reply route safe to use unasked. A confined Crush skips them
+// whatever the mode says.
 func (a *sessionAgent) skipsPermissionPrompts() bool {
+	if permission.Enforcing() {
+		return true
+	}
 	return a.permissions != nil && a.permissions.PermissionMode().SkipsPrompts()
 }
 

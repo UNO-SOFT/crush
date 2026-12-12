@@ -572,6 +572,13 @@ type Options struct {
 	CacheWarmingInterval *int                 `json:"cache_warming_interval,omitempty" jsonschema:"description=Seconds a tool must run before each cache warming request. Keep it below the provider's cache lifetime.,default=240,example=240,example=3000"`
 	SavePlans            *bool                `json:"save_plans,omitempty" jsonschema:"description=Save each finished plan from the plan agent as a Markdown file in .crush/plans,default=true"`
 	DefaultMode          DefaultMode          `json:"default_mode,omitempty" jsonschema:"description=Mode Crush starts in. yolo and sysadmin skip permission prompts (sysadmin also allows dangerous commands)\\, plan starts the planning agent. The -y and -yy flags\\, --sysadmin\\, and --normal take precedence over yolo and sysadmin. crush run ignores this setting.,enum=normal,enum=yolo,enum=sysadmin,enum=plan,default=normal"`
+
+	// RWDirs widens the write surface of a --workspace confined Crush: each
+	// entry is a directory Crush, its tools, and its shells may write in
+	// besides the workspace. Only the user's own config is honored, never a
+	// project's, so a cloned repository cannot widen the sandbox the user
+	// asked for.
+	RWDirs []string `json:"rw_dirs,omitempty" jsonschema:"description=Directories a --workspace confined Crush may write in besides the workspace. Only the global config is honored: a project config cannot widen the sandbox. Relative paths resolve against the workspace.,example=~/.lemma,example=~/.npm"`
 }
 
 // DefaultMode is the mode Crush starts in.

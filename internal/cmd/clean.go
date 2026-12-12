@@ -13,6 +13,11 @@ import (
 // data in. Execute removes it on the way out.
 var cleanDir string
 
+// cleanDirEnv names the scratch directory in the environment, so a Crush that
+// re-executed itself, as the bubblewrap sandbox does, finds the one the
+// process it replaced made.
+const cleanDirEnv = "CRUSH_CLEAN_DIR"
+
 // startClean points every place Crush keeps its own config and data at a
 // fresh scratch directory and turns on clean mode, so nothing the user has
 // set up is read: no config, plugins, skills, context files, custom
@@ -20,6 +25,13 @@ var cleanDir string
 // start stays signed in. The settings live in the environment so a Crush the
 // agent runs starts clean too.
 func startClean() error {
+	// A re-execed Crush adopts the scratch directory of the process it
+	// replaced: a second one would sit outside the directories the sandbox
+	// allows it to write.
+	if dir := os.Getenv(cleanDirEnv); dir != "" && config.IsClean() {
+		cleanDir = dir
+		return nil
+	}
 	dir, err := os.MkdirTemp("", "crush-clean-*")
 	if err != nil {
 		return fmt.Errorf("failed to create a scratch directory for --clean: %w", err)
@@ -33,6 +45,7 @@ func startClean() error {
 	}
 	for key, value := range map[string]string{
 		"CRUSH_CLEAN":         "true",
+		cleanDirEnv:           dir,
 		"CRUSH_GLOBAL_CONFIG": filepath.Join(dir, "config"),
 		"CRUSH_GLOBAL_DATA":   filepath.Join(dir, "data"),
 		"CRUSH_CACHE_DIR":     filepath.Join(dir, "cache"),

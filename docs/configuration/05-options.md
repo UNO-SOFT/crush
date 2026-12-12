@@ -74,6 +74,8 @@ Integer Keys:
                                    left on windows over 200k, otherwise 80)
 
 List Keys:
+  rwdir string                    let a --workspace confined Crush write
+                                  in this directory too (global config only)
   context-path string             append a project context path
   global-context-path string      append a global context path
   skill-path string               append a skill directory
@@ -160,6 +162,7 @@ Option keys are kebab-case in `crushrc` and snake_case under `options` in
 | `option compaction tail-tokens`      | `options.compaction.tail_tokens`            |
 | `option compaction prune-tool-results` | `options.compaction.prune_tool_results`   |
 | `option compaction observe-memory`   | `options.compaction.observe_memory`         |
+| `option rwdir`                       | `options.rw_dirs`                           |
 | `option context-path`                | `options.context_paths`                     |
 | `option global-context-path`         | `options.global_context_paths`              |
 | `option skill-path`                  | `options.skills_paths`                      |

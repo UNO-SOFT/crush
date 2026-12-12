@@ -16,9 +16,19 @@ ones that don't:
 | `crush logout` | Always goes through a server, even without `CRUSH_CLIENT_SERVER`, and starts one if needed.                           |
 | `crush logs`   | Shows the project log, which client/server mode doesn't write to. Read the server's `crush.log` instead.              |
 
+<<<<<<< HEAD
 `crush run` waits half a second for a running server to answer. If it's slower
 than that, `crush run` works locally instead. If the running server is an old
 version with nothing open, `crush run` replaces it with a new one.
+=======
+| Flag | Description |
+|------|-------------|
+| `--yolo` | Skip all permission prompts. Be very, very careful. |
+| `--workspace <path>` / `-w` | Confine Crush to a [workspace](/configuration/workspace): it may write only inside `<path>`, and works there |
+| `--bwrap` | Confine Crush with bubblewrap instead of Landlock, for a kernel that has no Landlock |
+| `--debug` | Enable debug logging |
+| `--cwd <path>` | Set the working directory (also keys the shared [workspace](/advanced/sessions)) |
+>>>>>>> 9206c12 (Add -w --workspace DIR mode for Landlock-confined running)
 
 `crush logout` opens the current directory as a workspace while it runs, so it
 can create a `.crush` folder there.

@@ -51,6 +51,7 @@ import (
 	"github.com/charmbracelet/crush/internal/plan"
 	"github.com/charmbracelet/crush/internal/pubsub"
 	"github.com/charmbracelet/crush/internal/question"
+	"github.com/charmbracelet/crush/internal/sandbox"
 	"github.com/charmbracelet/crush/internal/session"
 	"github.com/charmbracelet/crush/internal/shell"
 	"github.com/charmbracelet/crush/internal/skills"
@@ -3921,6 +3922,10 @@ func (m *UI) handleKeyPressMsg(msg tea.KeyPressMsg) tea.Cmd {
 			cmds = append(cmds, tea.Suspend)
 			return true
 		case key.Matches(msg, m.keyMap.ToggleYolo):
+			if sandbox.Enforcing() {
+				cmds = append(cmds, util.ReportWarn(confinedModeMsg))
+				return true
+			}
 			if m.mode == uiInputModePlan {
 				// YOLO has no meaning while planning; activating it
 				// switches straight to YOLO coding.
@@ -5693,6 +5698,11 @@ func editorFileMsg(path string) tea.Msg {
 // never left trailing the workspace.
 func (m *UI) setPermissionMode(mode permission.PermissionMode) {
 	m.com.Workspace.PermissionSetMode(mode)
+	if sandbox.Enforcing() {
+		// A confined Crush refuses the change, so believe the workspace
+		// rather than caching the mode that was asked for.
+		mode = m.com.Workspace.PermissionMode()
+	}
 	m.permModeCache.set(mode)
 	// Supersede any in-flight busy/permission probe: its result carries the
 	// old generation and would otherwise overwrite the value we just wrote.
@@ -5717,6 +5727,9 @@ func (m *UI) setYolo(on bool) {
 // toggleMode flips the permission mode between target and Normal. It reports
 // whether target is now the active mode.
 func (m *UI) toggleMode(target permission.PermissionMode) (enabled bool) {
+	if sandbox.Enforcing() {
+		return false
+	}
 	mode := permission.PermissionModeNormal
 	if m.com.Workspace.PermissionMode() != target {
 		mode = target
@@ -5746,6 +5759,9 @@ func permissionModeName(mode permission.PermissionMode) string {
 // rather than saying "disabled", which is a lie when the toggle landed
 // somewhere rather than switching something off.
 func (m *UI) toggleModeAndReport(target permission.PermissionMode) tea.Cmd {
+	if sandbox.Enforcing() {
+		return util.ReportWarn(confinedModeMsg)
+	}
 	if !m.toggleMode(target) {
 		return util.ReportInfo("Permission mode: " + permissionModeName(permission.PermissionModeNormal))
 	}
@@ -5850,6 +5866,9 @@ func (m *UI) toggleInputMode() tea.Cmd {
 	if m.isAgentBusy() || m.modeSwitching {
 		return util.ReportWarn("Agent is busy, please wait before switching input mode...")
 	}
+	if sandbox.Enforcing() {
+		return util.ReportWarn(confinedModeMsg)
+	}
 	if m.mode == uiInputModePlan {
 		// Second step: plan -> YOLO coding. A permissive mode carried into
 		// plan keeps its rung rather than being knocked down to plain YOLO.
@@ -5875,6 +5894,9 @@ func (m *UI) switchPlanToYolo() tea.Cmd {
 	if m.isAgentBusy() || m.modeSwitching {
 		return util.ReportWarn("Agent is busy, please wait before switching input mode...")
 	}
+	if sandbox.Enforcing() {
+		return util.ReportWarn(confinedModeMsg)
+	}
 	// Idempotent by design: a sysadmin session carried into plan mode keeps
 	// its mode rather than being knocked down to plain YOLO.
 	if !m.yoloActive() {
@@ -5882,6 +5904,11 @@ func (m *UI) switchPlanToYolo() tea.Cmd {
 	}
 	return m.setInputMode(uiInputModeCode)
 }
+
+// confinedModeMsg explains a refused mode switch while Crush is confined by
+// --workspace: nothing is prompted for, and the kernel policy is fixed for the
+// life of the process, so the mode cannot follow a switch.
+const confinedModeMsg = "Permission prompts are off and the mode is fixed while Crush is confined with --workspace."
 
 // Mode banner copy shown in the status bar after switching modes.
 const (

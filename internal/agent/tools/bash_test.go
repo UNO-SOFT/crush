@@ -636,6 +636,35 @@ func TestBashTool_SysadminModeRunsDangerousCommands(t *testing.T) {
 	require.NotContains(t, resp.Content, "is a dangerous command")
 }
 
+// TestBashTool_ConfinedModeRunsBlockedCommands pins what --workspace changes
+// about gating: the kernel policy is the gate, so a command the block list
+// names runs instead of being refused by name, and nothing is asked first.
+func TestBashTool_ConfinedModeRunsBlockedCommands(t *testing.T) {
+	restore := confined
+	t.Cleanup(func() { confined = restore })
+	confined = func() bool { return true }
+
+	workingDir := t.TempDir()
+	perms := permission.NewPermissionService(workingDir, nil, nil)
+	perms.SetPermissionMode(permission.PermissionModeYolo)
+	prompts := perms.Subscribe(t.Context())
+	attribution := &config.Attribution{TrailerStyle: config.TrailerStyleNone}
+	tool := NewBashTool(perms, workingDir, workingDir, attribution, "test-model", config.DefaultMaxBackgroundJobs, shell.CoreutilsTurtle, &config.Permissions{BlockedCommands: []string{"echo"}}, BackgroundJobs{}, nil)
+	ctx := context.WithValue(t.Context(), SessionIDContextKey, "test-session")
+
+	resp := runBashTool(t, tool, ctx, BashParams{Description: "blocked command while confined", Command: "echo confined"})
+
+	require.False(t, resp.IsError, resp.Content)
+	require.NotContains(t, resp.Content, "is a dangerous command")
+	require.Contains(t, resp.Content, "confined")
+
+	select {
+	case p := <-prompts:
+		t.Fatalf("a confined Crush must not prompt, but got a request for %q", p.Payload.Description)
+	default:
+	}
+}
+
 // TestBashTool_NormalModeStillPromptsForDangerousCommands is the other half of
 // the rule: manual mode keeps asking.
 func TestBashTool_NormalModeStillPromptsForDangerousCommands(t *testing.T) {

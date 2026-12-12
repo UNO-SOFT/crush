@@ -2,6 +2,7 @@ package permission
 
 import (
 	"context"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"slices"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/charmbracelet/crush/internal/csync"
 	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/charmbracelet/crush/internal/sandbox"
 	"github.com/google/uuid"
 )
 
@@ -218,6 +220,9 @@ type permissionService struct {
 	observer              PromptObserver
 	mode                  PermissionMode
 	modeMu                sync.RWMutex
+	// modeSettled records that a mode was set at least once, which is how
+	// the startup mode is told apart from a later switch.
+	modeSettled bool
 
 	// Requests are processed one at a time per scope (see SessionScope).
 	// activeRequests holds the request each scope is showing, by ID.
@@ -312,6 +317,13 @@ func (s *permissionService) Deny(permission PermissionRequest) bool {
 }
 
 func (s *permissionService) Request(ctx context.Context, opts CreatePermissionRequest) (bool, error) {
+	// A confined Crush never asks. The policy already settled the answer, and
+	// a prompt could only offer to lift something the kernel would refuse, so
+	// it would collect an answer that changes nothing.
+	if Enforcing() {
+		return true, nil
+	}
+
 	s.modeMu.RLock()
 	mode := s.mode
 	s.modeMu.RUnlock()
@@ -527,9 +539,31 @@ func (s *permissionService) SubscribeNotifications(ctx context.Context) <-chan p
 	return s.notificationBroker.Subscribe(ctx)
 }
 
+// confined reports whether Crush is confined by --workspace. It is a variable
+// so a test can pin the refusal without confining the test process.
+var confined = sandbox.Enforcing
+
+// Enforcing reports whether Crush guards itself with a kernel policy instead of
+// with permission prompts, which is what --workspace turns on. While it holds,
+// no request is ever put to the user and the mode decides nothing: the policy
+// is the gate, and it cannot be traded away at a prompt.
+func Enforcing() bool { return confined() }
+
+// SetPermissionMode sets the mode. A confined Crush keeps the mode it was
+// started with: its Landlock policy is fixed for the lifetime of the process,
+// so a different mode would promise writes Crush cannot make or prompts that
+// no longer guard anything. The startup mode itself always gets through.
 func (s *permissionService) SetPermissionMode(mode PermissionMode) {
 	s.modeMu.Lock()
+	if confined() && s.modeSettled && s.mode != mode {
+		current := s.mode
+		s.modeMu.Unlock()
+		slog.Warn("Permission mode is fixed while Crush is confined with --workspace",
+			"want", mode, "keeping", current)
+		return
+	}
 	s.mode = mode
+	s.modeSettled = true
 	s.modeMu.Unlock()
 	s.modeBroker.Publish(pubsub.UpdatedEvent, ModeChangedEvent{Mode: mode})
 }

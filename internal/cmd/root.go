@@ -37,6 +37,7 @@ import (
 	"github.com/charmbracelet/crush/internal/permission"
 	"github.com/charmbracelet/crush/internal/projects"
 	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/charmbracelet/crush/internal/sandbox"
 	"github.com/charmbracelet/crush/internal/server"
 	"github.com/charmbracelet/crush/internal/session"
 	"github.com/charmbracelet/crush/internal/skills"
@@ -78,6 +79,11 @@ func init() {
 	rootCmd.PersistentFlags().Bool("sysadmin", false, "Skip permission prompts and allow dangerous commands, same as -yy")
 	rootCmd.PersistentFlags().Bool("normal", false, "Ask before running commands that need permission, overriding a yolo or sysadmin default_mode")
 	rootCmd.MarkFlagsMutuallyExclusive("yolo", "sysadmin", "normal")
+	rootCmd.MarkFlagsMutuallyExclusive("yolo", "normal")
+	rootCmd.PersistentFlags().StringP("workspace", "w", "", "Confine Crush to a workspace: it may write only inside this directory, and works there")
+	rootCmd.PersistentFlags().Bool("bwrap", false, "Confine Crush with bubblewrap (bwrap) instead of Landlock, for kernels without it")
+	// --workspace is the working directory, so --cwd cannot also be meant.
+	rootCmd.MarkFlagsMutuallyExclusive("workspace", "cwd")
 	rootCmd.PersistentFlags().Bool("clean", false, "Start without reading any config, plugins, skills, context files, custom commands, or saved sessions")
 	rootCmd.PersistentFlags().StringSlice("channels", nil, "MCP servers to enable as channels (repeatable), e.g. --channels server:webhook")
 	_ = rootCmd.PersistentFlags().MarkHidden("channels")
@@ -116,7 +122,12 @@ var rootCmd = &cobra.Command{
 				return err
 			}
 		}
-		return resolveFlagPaths(cmd)
+		if err := resolveFlagPaths(cmd); err != nil {
+			return err
+		}
+		// Confine this process before anything opens a file it means to
+		// write, so nothing has to be reopened once the policy is in place.
+		return confineToWorkspace(cmd)
 	},
 	Example: `
 # Run in interactive mode
@@ -285,6 +296,14 @@ func resumeCommand(cmd *cobra.Command) []string {
 			dataDir = abs
 		}
 		args = append(args, "--data-dir", dataDir)
+	}
+	// A resumed Crush must stay confined: the terminal starts it without the
+	// original command line, so the flag has to be carried along.
+	if workspace, _ := cmd.Flags().GetString("workspace"); workspace != "" {
+		args = append(args, "--workspace", workspace)
+		if bwrap, _ := cmd.Flags().GetBool("bwrap"); bwrap {
+			args = append(args, "--bwrap")
+		}
 	}
 	// resolveFlagPaths already made these paths absolute.
 	prompts, _ := cmd.Flags().GetStringArray("prompt")
@@ -1538,6 +1557,107 @@ func ResolveCwd(cmd *cobra.Command) (string, error) {
 	}
 	return cwd, nil
 }
+
+// confineToWorkspace confines Crush to the --workspace directory and changes
+// into it, or does nothing when the flag is absent.
+//
+// The writable surface is deliberately narrow: the workspace, Crush's own
+// config, data, and cache directories, the directory a shared server keeps its
+// socket in, and the temporary and package-cache directories commands need.
+// The home directory stays readable but not writable, which is what keeps an
+// agent from rewriting a shell profile or an SSH key even when nothing
+// prompts.
+//
+// The kernel does the confining, with Landlock where it exists and with
+// bubblewrap where it does not, so the choice of mechanism is made here and
+// nowhere else.
+func confineToWorkspace(cmd *cobra.Command) error {
+	workspace, _ := cmd.Flags().GetString("workspace")
+	useBwrap, _ := cmd.Flags().GetBool("bwrap")
+	if workspace == "" {
+		if useBwrap {
+			return ErrBwrapNeedsWorkspace
+		}
+		return nil
+	}
+	abs, err := filepath.Abs(workspace)
+	if err != nil {
+		return fmt.Errorf("resolving --workspace: %w", err)
+	}
+	if err := os.Chdir(abs); err != nil {
+		return fmt.Errorf("changing into --workspace: %w", err)
+	}
+	// Downstream code asks --cwd (or the process) where Crush is, and finds
+	// the directory it just changed into. The flag is left alone: setting it
+	// would trip the --cwd/--workspace mutual exclusion.
+	//
+	// Keep --workspace absolute, though, so a resumed terminal confines the
+	// same directory instead of resolving the original value against wherever
+	// the terminal now starts.
+	if err := cmd.Flags().Set("workspace", abs); err != nil {
+		return err
+	}
+
+	extra := []string{
+		// Logins and plugins live in the config directory, the provider
+		// cache in the data directory, and the per-host server directories
+		// in the cache directory.
+		filepath.Dir(config.GlobalConfig()),
+		filepath.Dir(config.GlobalConfigData()),
+		config.GlobalCacheDir(),
+		config.GlobalWorkspaceDir(),
+	}
+	if dataDir, _ := cmd.Flags().GetString("data-dir"); dataDir != "" {
+		if dataAbs, err := filepath.Abs(dataDir); err == nil {
+			extra = append(extra, dataAbs)
+		}
+	}
+	// Directories the user named with `option rwdir` are part of the policy
+	// too: a tool server that keeps its own state under the home directory,
+	// such as an MCP server with a cache or a database of its own, cannot
+	// work otherwise.
+	extra = append(extra, config.RWDirs(cmd.Context())...)
+	ws := sandbox.Workspace{Root: abs, Extra: extra}
+
+	// A Crush that bubblewrap started for this workspace is already confined:
+	// its mount namespace cannot be entered twice, and it is the namespace the
+	// caller asked for.
+	if sandbox.InBwrap(abs) {
+		sandbox.MarkEnforcing()
+		return nil
+	}
+	// Bubblewrap is the only confinement an old kernel can offer, so it also
+	// stands in for Landlock when nobody asked for it by name.
+	if useBwrap || !sandbox.Available() {
+		if !sandbox.BwrapAvailable() {
+			if useBwrap {
+				return fmt.Errorf("--workspace: %w", sandbox.ErrNoBwrap)
+			}
+			return fmt.Errorf("--workspace: %w", sandbox.ErrUnavailable)
+		}
+		// Execute took the terminal's resume token out of the environment,
+		// but the Crush bubblewrap starts replaces this process, so put it
+		// back for it to find.
+		if resumeToken != "" {
+			if err := os.Setenv(ansi.ProgramResumeTokenEnv, resumeToken); err != nil {
+				return fmt.Errorf("--workspace: %w", err)
+			}
+		}
+		if err := ws.ExecBwrap(); err != nil {
+			return fmt.Errorf("--workspace: %w", err)
+		}
+		return nil
+	}
+	if err := ws.Apply(); err != nil {
+		return fmt.Errorf("--workspace: %w", err)
+	}
+	return nil
+}
+
+// ErrBwrapNeedsWorkspace reports the one flag combination that cannot mean
+// anything: bubblewrap confines Crush to a directory, and --workspace is how
+// that directory is named.
+var ErrBwrapNeedsWorkspace = errors.New("confining Crush with bubblewrap needs a directory to confine it to: pass --workspace")
 
 // resolveFlagPaths makes the relative paths in --host and --prompt
 // absolute against the directory crush was started in, which is what they

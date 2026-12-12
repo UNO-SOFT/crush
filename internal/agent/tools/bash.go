@@ -74,6 +74,11 @@ var bashDescriptionTpl = template.Must(
 		Parse(string(bashDescriptionTmpl)),
 )
 
+// confined reports whether Crush guards itself with a kernel policy instead of
+// permission prompts (see --workspace). It is a variable so a test can pin the
+// state without confining the test process.
+var confined = permission.Enforcing
+
 type bashDescriptionData struct {
 	BannedCommands  string
 	MaxOutputLength int
@@ -297,7 +302,10 @@ func NewBashTool(permissions permission.Service, workingDir, spillDir string, at
 			}
 			mode := permissions.PermissionMode()
 			if !auto {
-				if check.Matched && mode.RefusesDangerous() {
+				// A confined Crush runs the command rather than refusing it by
+				// name: the policy already fixed what it can write, so a
+				// refusal would only take away work the kernel allows.
+				if check.Matched && mode.RefusesDangerous() && !confined() {
 					return fantasy.NewTextErrorResponse(yoloBlockedMessage(check, blocked)), nil
 				}
 

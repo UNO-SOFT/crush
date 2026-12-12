@@ -98,3 +98,96 @@ Adding the same value twice has no effect.
 You can also skip all permission prompts completely by running Crush with the
 `--yolo` flag. Be very, very careful with this feature.
 
+
+## Confining Writes
+
+Permissions decide what Crush may ask to do; they do not by themselves stop a
+command from writing outside your project once it is allowed to run. To make
+that a kernel guarantee instead, start Crush with
+[`--workspace`](/configuration/workspace): everything outside the named
+directory, including your home directory, becomes read-only for Crush and for
+everything it runs. In exchange, permissions stop asking: the policy is the
+gate, so no prompt appears and no command is refused by name.
+
+## Command Reference
+
+`permissions` configures tool permissions. `allow` skips approval prompts;
+`deny` hides tools from the agent entirely. `safe`, `block`, and `unblock`
+tune how shell commands are treated.
+
+```text
+Usage:
+  permissions [command]
+
+Available Commands:
+  allow     Allow tools without prompting
+  deny      Hide tools from the agent
+  safe      Run exact command lines without prompting
+  block     Treat commands as dangerous
+  unblock   Stop treating commands as dangerous
+```
+
+Adding the same value twice has no effect.
+
+### `permissions allow`
+
+Allow one or more tools to run without prompting.
+
+```text
+Usage:
+  permissions allow <tool> [<tool> ...]
+```
+
+### `permissions deny`
+
+Hide one or more tools from the agent so they cannot be called.
+
+```text
+Usage:
+  permissions deny <tool> [<tool> ...]
+```
+
+<code-group>
+
+```bash title="crushrc"
+permissions allow view ls grep edit
+permissions deny bash
+```
+
+```json title="crush.json"
+{
+  "permissions": { "allowed_tools": ["view", "ls", "grep", "edit"] },
+  "options": { "disabled_tools": ["bash"] }
+}
+```
+
+</code-group>
+
+### `permissions safe`
+
+Run one or more exact command lines without prompting. Extra flags or
+arguments make the command ask again.
+
+```text
+Usage:
+  permissions safe <command line> [<command line> ...]
+```
+
+### `permissions block`
+
+Add one or more commands to the dangerous-command list.
+
+```text
+Usage:
+  permissions block <command> [<command> ...]
+```
+
+### `permissions unblock`
+
+Remove one or more commands from the dangerous-command list, including
+built-in entries.
+
+```text
+Usage:
+  permissions unblock <command> [<command> ...]
+```

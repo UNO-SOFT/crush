@@ -3,6 +3,7 @@ package shellconfig
 import (
 	"encoding/json"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -86,6 +87,27 @@ option context-path CRUSH.md`
 	require.Len(t, paths, 2)
 	require.Equal(t, ".cursorrules", paths[0])
 	require.Equal(t, "CRUSH.md", paths[1])
+}
+
+func TestOption_RWDir(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	script := `option rwdir ~/.lemma
+option rwdir /var/cache/build`
+	path := filepath.Join(dir, "crushrc")
+
+	jsonBytes, err := LoadShellConfig(t.Context(), path, []byte(script))
+	require.NoError(t, err)
+
+	var result map[string]any
+	require.NoError(t, json.Unmarshal(jsonBytes, &result))
+
+	opts := result["options"].(map[string]any)
+	dirs := opts["rw_dirs"].([]any)
+	require.Len(t, dirs, 2)
+	require.True(t, strings.HasSuffix(dirs[0].(string), "/.lemma"), "the shell expands ~: %q", dirs[0])
+	require.Equal(t, "/var/cache/build", dirs[1])
 }
 
 func TestOption_Reset(t *testing.T) {

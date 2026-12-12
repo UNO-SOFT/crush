@@ -28,6 +28,7 @@ import (
 // Examples:
 //
 //	option data-directory .crush
+//	option rwdir .npm
 //	option context-path .cursorrules
 //	option reset skill-path
 //	option metrics false
@@ -280,6 +281,7 @@ var optionSpecs = map[string]optionSpec{
 	"cache-warming-interval": {jsonKey: "cache_warming_interval", kind: optInt},
 
 	// List fields. Keys are singular because each call appends one value.
+	"rwdir":               {jsonKey: "rw_dirs", kind: optList},
 	"context-path":        {jsonKey: "context_paths", kind: optList},
 	"global-context-path": {jsonKey: "global_context_paths", kind: optList},
 	"skill-path":          {jsonKey: "skills_paths", kind: optList},

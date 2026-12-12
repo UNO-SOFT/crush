@@ -1104,6 +1104,17 @@
           ],
           "description": "Mode Crush starts in. yolo and sysadmin skip permission prompts (sysadmin also allows dangerous commands), plan starts the planning agent. The -y and -yy flags, --sysadmin, and --normal take precedence over yolo and sysadmin. crush run ignores this setting.",
           "default": "normal"
+        },
+        "rw_dirs": {
+          "items": {
+            "type": "string",
+            "examples": [
+              "~/.lemma",
+              "~/.npm"
+            ]
+          },
+          "type": "array",
+          "description": "Directories a --workspace confined Crush may write in besides the workspace. Only the global config is honored: a project config cannot widen the sandbox. Relative paths resolve against the workspace."
         }
       },
       "additionalProperties": false,
