@@ -80,7 +80,7 @@ func init() {
 	rootCmd.PersistentFlags().Bool("normal", false, "Ask before running commands that need permission, overriding a yolo or sysadmin default_mode")
 	rootCmd.MarkFlagsMutuallyExclusive("yolo", "sysadmin", "normal")
 	rootCmd.MarkFlagsMutuallyExclusive("yolo", "normal")
-	rootCmd.PersistentFlags().StringP("workspace", "w", "", "Confine Crush to a workspace: it may write only inside this directory, and works there")
+	rootCmd.PersistentFlags().StringP("workspace", "w", ".", "Confine Crush to a workspace: it may write only inside this directory, and works there")
 	rootCmd.PersistentFlags().Bool("bwrap", false, "Confine Crush with bubblewrap (bwrap) instead of Landlock, for kernels without it")
 	// --workspace is the working directory, so --cwd cannot also be meant.
 	rootCmd.MarkFlagsMutuallyExclusive("workspace", "cwd")
