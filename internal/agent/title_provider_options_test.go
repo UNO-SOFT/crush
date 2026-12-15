@@ -13,9 +13,9 @@ import (
 	"charm.land/fantasy/providers/google"
 	"charm.land/fantasy/providers/openai"
 	"charm.land/fantasy/providers/openaicompat"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/discover"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/csync"
+	"github.com/UNO-SOFT/crush/internal/discover"
 	"github.com/stretchr/testify/require"
 )
 

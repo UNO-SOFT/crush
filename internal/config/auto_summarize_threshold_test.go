@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/config"
 	"github.com/stretchr/testify/require"
 )
 

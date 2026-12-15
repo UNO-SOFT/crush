@@ -3,7 +3,7 @@ package history
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/db"
+	"github.com/UNO-SOFT/crush/internal/db"
 	"github.com/stretchr/testify/require"
 )
 

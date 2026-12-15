@@ -4,7 +4,7 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/charmbracelet/crush/internal/compaction"
+	"github.com/UNO-SOFT/crush/internal/compaction"
 )
 
 // renderedCheckpoint renders the session's recorded memory within a budget.

@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/agent/tools/mcp"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/mcpname"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/agent/tools/mcp"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/mcpname"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/permission"
 )
 
 // channelReplyTimeout bounds the auto-reply tool call so a wedged MCP

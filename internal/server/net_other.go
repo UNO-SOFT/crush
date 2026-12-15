@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/lock"
+	"github.com/UNO-SOFT/crush/internal/lock"
 )
 
 // staleSocketDialTimeout bounds the probe used to detect whether a Unix

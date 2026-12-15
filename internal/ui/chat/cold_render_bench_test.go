@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 )
 
 // largeMarkdown returns roughly size bytes of paragraphed markdown prose.

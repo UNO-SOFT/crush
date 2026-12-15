@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/agent"
-	"github.com/charmbracelet/crush/internal/agent/tools"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/db"
-	"github.com/charmbracelet/crush/internal/skills"
+	"github.com/UNO-SOFT/crush/internal/agent"
+	"github.com/UNO-SOFT/crush/internal/agent/tools"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/db"
+	"github.com/UNO-SOFT/crush/internal/skills"
 	"github.com/stretchr/testify/require"
 )
 

@@ -8,7 +8,7 @@ import (
 
 	"charm.land/glamour/v2"
 	"github.com/alecthomas/chroma/v2"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 	"github.com/stretchr/testify/require"
 )
 

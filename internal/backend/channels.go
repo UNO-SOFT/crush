@@ -6,9 +6,9 @@ import (
 	"sort"
 	"sync"
 
-	mcptools "github.com/charmbracelet/crush/internal/agent/tools/mcp"
-	"github.com/charmbracelet/crush/internal/proto"
-	"github.com/charmbracelet/crush/internal/session"
+	mcptools "github.com/UNO-SOFT/crush/internal/agent/tools/mcp"
+	"github.com/UNO-SOFT/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/session"
 )
 
 // channelSessionStore is the slice of session.Service the channel router

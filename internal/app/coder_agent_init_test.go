@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/agent"
-	"github.com/charmbracelet/crush/internal/compaction"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/agent"
+	"github.com/UNO-SOFT/crush/internal/compaction"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/proto"
 	"github.com/stretchr/testify/require"
 )
 

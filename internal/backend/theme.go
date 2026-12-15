@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/charmbracelet/crush/internal/proto"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 )
 
 // hostThemeState returns the workspace's current host theme.

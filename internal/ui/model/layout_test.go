@@ -6,12 +6,12 @@ import (
 	"testing"
 
 	"charm.land/bubbles/v2/textarea"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/ui/attachments"
-	"github.com/charmbracelet/crush/internal/ui/chat"
-	"github.com/charmbracelet/crush/internal/ui/common"
-	"github.com/charmbracelet/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/ui/attachments"
+	"github.com/UNO-SOFT/crush/internal/ui/chat"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 

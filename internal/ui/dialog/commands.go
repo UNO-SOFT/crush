@@ -9,12 +9,12 @@ import (
 	"charm.land/bubbles/v2/spinner"
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/commands"
-	"github.com/charmbracelet/crush/internal/compaction"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/ui/common"
-	"github.com/charmbracelet/crush/internal/ui/list"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/commands"
+	"github.com/UNO-SOFT/crush/internal/compaction"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/ui/list"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 	uv "github.com/charmbracelet/ultraviolet"
 )
 

@@ -6,11 +6,11 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/agent"
+	"github.com/UNO-SOFT/crush/internal/agent"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 )
 
 // NewAgentControlToolMessageItem renders agent_send, agent_status, and agent_stop.

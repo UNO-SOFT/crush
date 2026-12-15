@@ -3,7 +3,7 @@ package config
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/env"
+	"github.com/UNO-SOFT/crush/internal/env"
 	"github.com/stretchr/testify/require"
 )
 

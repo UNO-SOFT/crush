@@ -13,8 +13,8 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/ui/common"
-	fimage "github.com/charmbracelet/crush/internal/ui/image"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
+	fimage "github.com/UNO-SOFT/crush/internal/ui/image"
 	"github.com/stretchr/testify/require"
 )
 

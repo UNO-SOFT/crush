@@ -3,10 +3,10 @@ package model
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
 	"github.com/stretchr/testify/require"
 )
 

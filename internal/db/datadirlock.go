@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/lock"
-	"github.com/charmbracelet/crush/internal/version"
+	"github.com/UNO-SOFT/crush/internal/lock"
+	"github.com/UNO-SOFT/crush/internal/version"
 )
 
 // ErrDataDirLocked is returned by Connect when the data directory is

@@ -6,8 +6,8 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/ui/common"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 )
 
 // RenderContext is a dialog rendering context that can be used to render

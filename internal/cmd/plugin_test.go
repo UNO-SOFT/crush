@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/plugins"
+	"github.com/UNO-SOFT/crush/internal/plugins"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/require"
 )

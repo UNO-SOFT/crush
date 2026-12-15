@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/event"
+	"github.com/UNO-SOFT/crush/internal/event"
 	"github.com/charmbracelet/x/term"
 	"gopkg.in/natefinch/lumberjack.v2"
 )
@@ -121,7 +121,7 @@ func (f *switchableFile) Close() error {
 }
 
 // modulePath is the path prefix source paths are trimmed to.
-const modulePath = "github.com/charmbracelet/crush/"
+const modulePath = "github.com/UNO-SOFT/crush/"
 
 // trimSourcePath shortens an absolute source path so build-machine
 // directories never appear in logs. It trims to the module path, the

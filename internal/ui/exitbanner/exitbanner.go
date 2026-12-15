@@ -6,11 +6,11 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/ui/logo"
-	"github.com/charmbracelet/crush/internal/ui/styles"
-	"github.com/charmbracelet/crush/internal/version"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/ui/logo"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/version"
 	"github.com/charmbracelet/x/ansi"
 )
 

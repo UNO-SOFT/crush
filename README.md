@@ -2,8 +2,8 @@
 
 <p align="center">
     <a href="https://stuff.charm.sh/crush/charm-crush.png"><img width="450" alt="Charm Crush Logo" src="https://github.com/user-attachments/assets/cf8ca3ce-8b02-43f0-9d0f-5a331488da4b" /></a><br />
-    <a href="https://github.com/charmbracelet/crush/releases"><img src="https://img.shields.io/github/release/charmbracelet/crush" alt="Latest Release"></a>
-    <a href="https://github.com/charmbracelet/crush/actions"><img src="https://github.com/charmbracelet/crush/actions/workflows/build.yml/badge.svg" alt="Build Status"></a>
+    <a href="https://github.com/UNO-SOFT/crush/releases"><img src="https://img.shields.io/github/release/charmbracelet/crush" alt="Latest Release"></a>
+    <a href="https://github.com/UNO-SOFT/crush/actions"><img src="https://github.com/charmbracelet/crush/actions/workflows/build.yml/badge.svg" alt="Build Status"></a>
 </p>
 
 <p align="center">Your new coding bestie, now available in your favourite terminal.<br />Your tools, your code, and your workflows, wired into your LLM of choice.</p>
@@ -47,7 +47,7 @@ winget install charmbracelet.crush
 pkg install crush
 
 # Go
-go install github.com/charmbracelet/crush@latest
+go install github.com/UNO-SOFT/crush@latest
 ```
 
 Nix, Debian/Ubuntu, Fedora/RHEL, Scoop, FreeBSD, binaries, and more are covered
@@ -114,7 +114,7 @@ source repository of Crush-compatible models, and you’re welcome to contribute
 ## Contributing
 
 See the
-[contributing guide](https://github.com/charmbracelet/crush?tab=contributing-ov-file#contributing).
+[contributing guide](https://github.com/UNO-SOFT/crush?tab=contributing-ov-file#contributing).
 
 ## Whatcha think?
 
@@ -132,7 +132,7 @@ find us on:
 
 ## License
 
-[FSL-1.1-MIT](https://github.com/charmbracelet/crush/raw/main/LICENSE.md)
+[FSL-1.1-MIT](https://github.com/UNO-SOFT/crush/raw/main/LICENSE.md)
 
 ---
 

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/client"
-	"github.com/charmbracelet/crush/internal/server"
+	"github.com/UNO-SOFT/crush/internal/client"
+	"github.com/UNO-SOFT/crush/internal/server"
 	"github.com/stretchr/testify/require"
 )
 

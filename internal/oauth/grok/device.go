@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 )
 
 // deviceCodeEndpoint is a variable so tests can point it at a stub

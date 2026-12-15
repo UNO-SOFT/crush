@@ -17,12 +17,12 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/redact"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/redact"
+	"github.com/UNO-SOFT/crush/internal/shell"
 )
 
 type BashParams struct {

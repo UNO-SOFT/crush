@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/agent/tools/mcp"
-	"github.com/charmbracelet/crush/internal/db"
-	"github.com/charmbracelet/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/agent/tools/mcp"
+	"github.com/UNO-SOFT/crush/internal/db"
+	"github.com/UNO-SOFT/crush/internal/session"
 	"github.com/stretchr/testify/require"
 )
 

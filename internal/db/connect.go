@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/dirid"
+	"github.com/UNO-SOFT/crush/internal/dirid"
 	"github.com/pressly/goose/v3"
 )
 

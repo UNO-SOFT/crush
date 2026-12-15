@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/message"
 )
 
 // prunePrefix marks a tool result whose output has already been replaced, so

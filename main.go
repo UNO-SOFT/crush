@@ -7,8 +7,8 @@ import (
 	_ "net/http/pprof"
 	"os"
 
-	"github.com/charmbracelet/crush/internal/cmd"
-	_ "github.com/charmbracelet/crush/internal/dns"
+	"github.com/UNO-SOFT/crush/internal/cmd"
+	_ "github.com/UNO-SOFT/crush/internal/dns"
 	_ "github.com/joho/godotenv/autoload"
 )
 

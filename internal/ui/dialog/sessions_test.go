@@ -6,7 +6,7 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/session"
 	"github.com/stretchr/testify/require"
 )
 

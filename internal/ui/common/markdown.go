@@ -14,8 +14,8 @@ import (
 	"github.com/alecthomas/chroma/v2"
 	"github.com/alecthomas/chroma/v2/formatters"
 	chromastyles "github.com/alecthomas/chroma/v2/styles"
-	"github.com/charmbracelet/crush/internal/ui/styles"
-	"github.com/charmbracelet/crush/internal/ui/xchroma"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/ui/xchroma"
 )
 
 const formatterName = "crush"

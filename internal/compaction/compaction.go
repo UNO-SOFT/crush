@@ -4,7 +4,7 @@
 package compaction
 
 import (
-	"github.com/charmbracelet/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/message"
 )
 
 const (

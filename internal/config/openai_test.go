@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"charm.land/catwalk/v3/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/csync"
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/csync"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 	"github.com/stretchr/testify/require"
 )
 

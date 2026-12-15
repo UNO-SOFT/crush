@@ -3,8 +3,8 @@ package agent
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/ledger"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/ledger"
 	"github.com/stretchr/testify/require"
 )
 

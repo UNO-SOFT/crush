@@ -7,12 +7,12 @@ import (
 
 	"charm.land/lipgloss/v2"
 	"charm.land/x/nerdfont"
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/ui/common"
-	"github.com/charmbracelet/crush/internal/ui/keyhint"
-	"github.com/charmbracelet/crush/internal/ui/styles"
-	"github.com/charmbracelet/crush/internal/usage"
+	"github.com/UNO-SOFT/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/ui/keyhint"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/usage"
 	uv "github.com/charmbracelet/ultraviolet"
 	"github.com/charmbracelet/x/ansi"
 )

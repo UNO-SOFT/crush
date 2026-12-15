@@ -7,15 +7,15 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/charmbracelet/crush/internal/agent"
-	mcptools "github.com/charmbracelet/crush/internal/agent/tools/mcp"
-	"github.com/charmbracelet/crush/internal/commands"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/gitutil"
-	"github.com/charmbracelet/crush/internal/oauth"
-	"github.com/charmbracelet/crush/internal/proto"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/skills"
+	"github.com/UNO-SOFT/crush/internal/agent"
+	mcptools "github.com/UNO-SOFT/crush/internal/agent/tools/mcp"
+	"github.com/UNO-SOFT/crush/internal/commands"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/gitutil"
+	"github.com/UNO-SOFT/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/skills"
 )
 
 // publishConfigChanged publishes a ConfigChanged event on the workspace's

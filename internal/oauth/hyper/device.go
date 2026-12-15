@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/agent/hyper"
-	"github.com/charmbracelet/crush/internal/event"
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/agent/hyper"
+	"github.com/UNO-SOFT/crush/internal/event"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 )
 
 // DeviceAuthResponse contains the response from the device authorization endpoint.

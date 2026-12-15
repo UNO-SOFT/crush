@@ -11,7 +11,7 @@ import (
 	"slices"
 	"syscall"
 
-	"github.com/charmbracelet/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/fsext"
 	powernap "github.com/charmbracelet/x/powernap/pkg/lsp"
 	"github.com/charmbracelet/x/powernap/pkg/lsp/protocol"
 )

@@ -8,7 +8,7 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/ui/keyhint"
+	"github.com/UNO-SOFT/crush/internal/ui/keyhint"
 )
 
 type chooseKeyMap struct {

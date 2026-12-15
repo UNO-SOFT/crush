@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/charmbracelet/crush/internal/session"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/shell"
 )
 
 // errNoSession is returned when a job tool runs outside any session, where

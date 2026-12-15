@@ -9,7 +9,7 @@ import (
 
 	"charm.land/fantasy"
 	"charm.land/fantasy/providers/anthropic"
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/config"
 	"github.com/stretchr/testify/require"
 )
 

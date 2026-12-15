@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/charmbracelet/crush/internal/agent/prompt"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/filepathext"
+	"github.com/UNO-SOFT/crush/internal/agent/prompt"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/filepathext"
 )
 
 //go:embed templates/coder.md.tpl

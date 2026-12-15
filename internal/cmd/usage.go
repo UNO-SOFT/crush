@@ -6,9 +6,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/env"
-	"github.com/charmbracelet/crush/internal/usage"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/env"
+	"github.com/UNO-SOFT/crush/internal/usage"
 	"github.com/spf13/cobra"
 )
 

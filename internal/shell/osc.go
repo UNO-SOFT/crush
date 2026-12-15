@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/clipboard"
+	"github.com/UNO-SOFT/crush/internal/clipboard"
 	"github.com/charmbracelet/x/ansi"
 )
 

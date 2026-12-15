@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/workspace"
+	"github.com/UNO-SOFT/crush/internal/workspace"
 )
 
 // hostOpenFiles returns a function that lists the files the host application

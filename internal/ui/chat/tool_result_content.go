@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/diffdetect"
-	"github.com/charmbracelet/crush/internal/stringext"
-	"github.com/charmbracelet/crush/internal/ui/styles"
+	"github.com/UNO-SOFT/crush/internal/diffdetect"
+	"github.com/UNO-SOFT/crush/internal/stringext"
+	"github.com/UNO-SOFT/crush/internal/ui/styles"
 )
 
 type toolResultContentWidths struct {

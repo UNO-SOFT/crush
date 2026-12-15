@@ -23,7 +23,7 @@ This site was designed for both humans and agents' [llms.txt](/llms.txt)/[llms-f
 - **Industrial Grade:** built on the Charm ecosystem, powering 25k+ applications, from leading open source projects to business-critical infrastructure
 
 <callout type="note" title="Want to bring your ideas in?">
-Check the [contributing guide](https://github.com/charmbracelet/crush?tab=contributing-ov-file#contributing).
+Check the [contributing guide](https://github.com/UNO-SOFT/crush?tab=contributing-ov-file#contributing).
 </callout>
 
 ## Installation

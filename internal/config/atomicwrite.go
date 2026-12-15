@@ -3,7 +3,7 @@ package config
 import (
 	"os"
 
-	"github.com/charmbracelet/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/fsext"
 )
 
 // atomicWriteFile writes data to a file atomically by writing to a unique

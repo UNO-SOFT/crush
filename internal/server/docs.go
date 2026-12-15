@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/charmbracelet/crush/internal/apigen"
+	"github.com/UNO-SOFT/crush/internal/apigen"
 )
 
 // apiInfo is the top-level metadata for the Crush API documentation.

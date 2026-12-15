@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/agent/notify"
-	"github.com/charmbracelet/crush/internal/plan"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/agent/notify"
+	"github.com/UNO-SOFT/crush/internal/plan"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 	"github.com/google/uuid"
 )
 

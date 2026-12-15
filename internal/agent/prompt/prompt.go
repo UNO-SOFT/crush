@@ -13,12 +13,12 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/filepathext"
-	"github.com/charmbracelet/crush/internal/gitutil"
-	"github.com/charmbracelet/crush/internal/home"
-	"github.com/charmbracelet/crush/internal/shell"
-	"github.com/charmbracelet/crush/internal/skills"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/filepathext"
+	"github.com/UNO-SOFT/crush/internal/gitutil"
+	"github.com/UNO-SOFT/crush/internal/home"
+	"github.com/UNO-SOFT/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/skills"
 )
 
 // Prompt represents a template-based prompt generator.

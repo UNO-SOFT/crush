@@ -1,4 +1,4 @@
-module github.com/charmbracelet/crush
+module github.com/UNO-SOFT/crush
 
 go 1.27.4
 

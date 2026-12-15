@@ -11,11 +11,11 @@ import (
 	"slices"
 
 	"charm.land/catwalk/v3/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/agent/hyper"
-	"github.com/charmbracelet/crush/internal/fsext"
-	"github.com/charmbracelet/crush/internal/lock"
-	"github.com/charmbracelet/crush/internal/plugins"
-	"github.com/charmbracelet/crush/internal/shellconfig"
+	"github.com/UNO-SOFT/crush/internal/agent/hyper"
+	"github.com/UNO-SOFT/crush/internal/fsext"
+	"github.com/UNO-SOFT/crush/internal/lock"
+	"github.com/UNO-SOFT/crush/internal/plugins"
+	"github.com/UNO-SOFT/crush/internal/shellconfig"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
 )

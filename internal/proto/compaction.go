@@ -1,6 +1,6 @@
 package proto
 
-import "github.com/charmbracelet/crush/internal/compaction"
+import "github.com/UNO-SOFT/crush/internal/compaction"
 
 // SummarizePreviewFromCompaction converts a staged checkpoint for the wire.
 func SummarizePreviewFromCompaction(p compaction.Preview) SummarizePreview {

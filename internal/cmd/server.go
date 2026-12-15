@@ -10,9 +10,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/config"
-	crushlog "github.com/charmbracelet/crush/internal/log"
-	"github.com/charmbracelet/crush/internal/server"
+	"github.com/UNO-SOFT/crush/internal/config"
+	crushlog "github.com/UNO-SOFT/crush/internal/log"
+	"github.com/UNO-SOFT/crush/internal/server"
 	"github.com/charmbracelet/x/term"
 	"github.com/spf13/cobra"
 )

@@ -7,10 +7,10 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/agent"
-	"github.com/charmbracelet/crush/internal/hooks"
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/session"
+	"github.com/UNO-SOFT/crush/internal/agent"
+	"github.com/UNO-SOFT/crush/internal/hooks"
+	"github.com/UNO-SOFT/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/session"
 )
 
 // sessionEndTimeout bounds the SessionEnd hooks so a slow script cannot

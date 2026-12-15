@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"charm.land/catwalk/v3/pkg/catwalk"
-	hyperp "github.com/charmbracelet/crush/internal/agent/hyper"
+	hyperp "github.com/UNO-SOFT/crush/internal/agent/hyper"
 )
 
 // catalogRefreshTimeout bounds the network work of RefreshCatalogs.

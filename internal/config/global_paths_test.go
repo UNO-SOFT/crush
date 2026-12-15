@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/home"
+	"github.com/UNO-SOFT/crush/internal/home"
 	"github.com/stretchr/testify/require"
 )
 

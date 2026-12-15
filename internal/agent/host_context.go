@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/proto"
 )
 
 // notesPrompt tells the model what the user did since its last turn, ahead

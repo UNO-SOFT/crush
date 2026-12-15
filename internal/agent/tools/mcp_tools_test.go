@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/agent/tools/mcp"
+	"github.com/UNO-SOFT/crush/internal/agent/tools/mcp"
 	"github.com/stretchr/testify/require"
 )
 

@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/pubsub"
-	"github.com/charmbracelet/crush/internal/question"
-	"github.com/charmbracelet/crush/internal/ui/chat"
-	"github.com/charmbracelet/crush/internal/ui/dialog"
-	"github.com/charmbracelet/crush/internal/ui/notification"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/question"
+	"github.com/UNO-SOFT/crush/internal/ui/chat"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/ui/notification"
 	"github.com/stretchr/testify/require"
 )
 

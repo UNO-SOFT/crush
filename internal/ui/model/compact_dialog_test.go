@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/commands"
-	"github.com/charmbracelet/crush/internal/ui/dialog"
+	"github.com/UNO-SOFT/crush/internal/commands"
+	"github.com/UNO-SOFT/crush/internal/ui/dialog"
 	"github.com/stretchr/testify/require"
 )
 

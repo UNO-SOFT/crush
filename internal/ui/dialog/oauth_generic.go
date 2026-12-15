@@ -8,10 +8,10 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/catwalk/v3/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/config"
-	"github.com/charmbracelet/crush/internal/oauth"
-	"github.com/charmbracelet/crush/internal/oauth/generic"
-	"github.com/charmbracelet/crush/internal/ui/common"
+	"github.com/UNO-SOFT/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/oauth/generic"
+	"github.com/UNO-SOFT/crush/internal/ui/common"
 )
 
 // NewOAuthGeneric creates an OAuth dialog for a provider whose flow is

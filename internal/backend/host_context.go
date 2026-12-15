@@ -1,7 +1,7 @@
 package backend
 
 import (
-	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/proto"
 )
 
 // SetHostContext records what the host application has in view for the

@@ -3,7 +3,7 @@ package permission
 import (
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/mcpname"
+	"github.com/UNO-SOFT/crush/internal/mcpname"
 	"github.com/stretchr/testify/require"
 )
 

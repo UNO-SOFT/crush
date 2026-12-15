@@ -10,12 +10,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/sshaskpass"
+	"github.com/UNO-SOFT/crush/internal/sshaskpass"
 	"mvdan.cc/sh/v3/expand"
 	"mvdan.cc/sh/v3/interp"
 	"mvdan.cc/sh/v3/syntax"
 
-	"github.com/charmbracelet/crush/internal/pinentry"
+	"github.com/UNO-SOFT/crush/internal/pinentry"
 )
 
 // RunOptions configures a single stateless shell execution via [Run].

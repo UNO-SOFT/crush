@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"charm.land/fantasy"
-	"github.com/charmbracelet/crush/internal/redact"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/redact"
+	"github.com/UNO-SOFT/crush/internal/shell"
 	"github.com/charmbracelet/x/ansi"
 )
 

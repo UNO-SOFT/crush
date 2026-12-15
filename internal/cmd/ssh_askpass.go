@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/sshaskpass"
+	"github.com/UNO-SOFT/crush/internal/sshaskpass"
 	"github.com/spf13/cobra"
 )
 

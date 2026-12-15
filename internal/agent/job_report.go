@@ -6,10 +6,10 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/agent/tools"
-	"github.com/charmbracelet/crush/internal/message"
-	"github.com/charmbracelet/crush/internal/redact"
-	"github.com/charmbracelet/crush/internal/shell"
+	"github.com/UNO-SOFT/crush/internal/agent/tools"
+	"github.com/UNO-SOFT/crush/internal/message"
+	"github.com/UNO-SOFT/crush/internal/redact"
+	"github.com/UNO-SOFT/crush/internal/shell"
 )
 
 // reportJob tells sessionID that a background job it started has finished:

@@ -17,8 +17,8 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/pkg/browser"
 
-	"github.com/charmbracelet/crush/internal/oauth"
-	"github.com/charmbracelet/crush/internal/ui/keyhint"
+	"github.com/UNO-SOFT/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/ui/keyhint"
 )
 
 // authState represents the state of the OAuth TUI flow.

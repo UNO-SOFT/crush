@@ -4,7 +4,7 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/ui/anim"
+	"github.com/UNO-SOFT/crush/internal/ui/anim"
 )
 
 // animTickMsg is one frame of the shared animation clock. gen is the clock

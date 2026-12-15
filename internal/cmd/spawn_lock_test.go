@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/lock"
+	"github.com/UNO-SOFT/crush/internal/lock"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/require"
 )

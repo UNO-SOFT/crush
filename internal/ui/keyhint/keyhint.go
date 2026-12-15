@@ -21,7 +21,7 @@ import (
 	"charm.land/bubbles/v2/help"
 	"charm.land/bubbles/v2/key"
 
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/config"
 )
 
 // modifierGlyphs maps each modifier name a binding spells out to the glyph

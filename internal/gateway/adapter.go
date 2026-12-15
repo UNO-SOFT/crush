@@ -16,8 +16,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/jq"
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/jq"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 )
 
 // maxBody bounds incoming request and unary response bodies.

@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/config"
 )
 
 // ThemeFile represents a standalone theme definition stored as JSON.

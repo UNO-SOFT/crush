@@ -15,12 +15,12 @@ import (
 	"github.com/charmbracelet/x/term"
 	"github.com/pkg/browser"
 
-	"github.com/charmbracelet/crush/internal/oauth"
-	"github.com/charmbracelet/crush/internal/oauth/copilot"
-	"github.com/charmbracelet/crush/internal/oauth/generic"
-	"github.com/charmbracelet/crush/internal/oauth/grok"
-	"github.com/charmbracelet/crush/internal/oauth/hyper"
-	"github.com/charmbracelet/crush/internal/oauth/openai"
+	"github.com/UNO-SOFT/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/oauth/copilot"
+	"github.com/UNO-SOFT/crush/internal/oauth/generic"
+	"github.com/UNO-SOFT/crush/internal/oauth/grok"
+	"github.com/UNO-SOFT/crush/internal/oauth/hyper"
+	"github.com/UNO-SOFT/crush/internal/oauth/openai"
 )
 
 // Platforms accepted by Run.

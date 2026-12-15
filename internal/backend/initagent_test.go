@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/charmbracelet/crush/internal/agent"
+	"github.com/UNO-SOFT/crush/internal/agent"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 )

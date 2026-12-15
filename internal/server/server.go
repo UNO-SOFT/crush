@@ -16,8 +16,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/backend"
-	"github.com/charmbracelet/crush/internal/config"
+	"github.com/UNO-SOFT/crush/internal/backend"
+	"github.com/UNO-SOFT/crush/internal/config"
 )
 
 // maxUnixSocketPathLen is the maximum length of a Unix domain socket

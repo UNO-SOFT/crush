@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 )
 
 // Event describes the state of terminal-based GPG pinentry dialogs.

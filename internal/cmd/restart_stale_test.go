@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/crush/internal/client"
-	"github.com/charmbracelet/crush/internal/proto"
-	"github.com/charmbracelet/crush/internal/version"
+	"github.com/UNO-SOFT/crush/internal/client"
+	"github.com/UNO-SOFT/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/version"
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/require"
 )

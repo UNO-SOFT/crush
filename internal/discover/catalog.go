@@ -12,8 +12,8 @@ import (
 	"strings"
 
 	"charm.land/catwalk/v3/pkg/catwalk"
-	"github.com/charmbracelet/crush/internal/jq"
-	"github.com/charmbracelet/crush/internal/oauth"
+	"github.com/UNO-SOFT/crush/internal/jq"
+	"github.com/UNO-SOFT/crush/internal/oauth"
 )
 
 // maxCatalogBody bounds a catalog response. A listing is a few hundred

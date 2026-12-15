@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/charmbracelet/crush/internal/proto"
+	"github.com/UNO-SOFT/crush/internal/proto"
 )
 
 // handlePostWorkspaceSSHAnswer resolves the pending integrated SSH

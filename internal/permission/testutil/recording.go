@@ -4,8 +4,8 @@ import (
 	"context"
 	"sync"
 
-	"github.com/charmbracelet/crush/internal/permission"
-	"github.com/charmbracelet/crush/internal/pubsub"
+	"github.com/UNO-SOFT/crush/internal/permission"
+	"github.com/UNO-SOFT/crush/internal/pubsub"
 )
 
 // RecordingPermissionService records every request and answers each with
