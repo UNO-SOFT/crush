@@ -3,6 +3,7 @@ package agent
 import (
 	"context"
 	"errors"
+	"net/http"
 	"testing"
 
 	"charm.land/fantasy"
@@ -12,142 +13,173 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// overflowStreamModel rejects tool-bearing requests as too large until
-// limit of them have failed, then answers normally. A summary request
-// offers no tools, so it always gets through.
-type overflowStreamModel struct {
+// overflowModel rejects the first limit requests that offer tools as too
+// large, then finishes. Summary requests offer no tools; they finish, unless
+// summaryErr is set, and are counted in summaries.
+type overflowModel struct {
 	finishStreamModel
-	limit  int
-	failed int
+	err        error
+	summaryErr error
+	limit      int
+	rejected   int
+	summaries  int
 }
 
-func (m *overflowStreamModel) Stream(ctx context.Context, call fantasy.Call) (fantasy.StreamResponse, error) {
-	if len(call.Tools) > 0 && m.failed < m.limit {
-		m.failed++
-		return nil, &fantasy.ProviderError{
-			Title:              "prompt is too long",
-			Message:            "prompt is too long: 250000 tokens > 200000 maximum",
-			ContextTooLargeErr: true,
-			ContextUsedTokens:  250_000,
-			ContextMaxTokens:   200_000,
+func (m *overflowModel) Stream(ctx context.Context, call fantasy.Call) (fantasy.StreamResponse, error) {
+	if len(call.Tools) == 0 {
+		m.summaries++
+		if m.summaryErr != nil {
+			return nil, m.summaryErr
 		}
+		return m.finishStreamModel.Stream(ctx, call)
 	}
-	return m.finishStreamModel.Stream(ctx, call)
+	if m.rejected == m.limit {
+		return m.finishStreamModel.Stream(ctx, call)
+	}
+	m.rejected++
+	return nil, m.err
 }
 
-func testOverflowAgent(t *testing.T, model *overflowStreamModel) (SessionAgent, fakeEnv) {
-	t.Helper()
-	env := testEnv(t)
-	probe := fantasy.NewAgentTool("probe", "Return a test result.", func(_ context.Context, _ struct{}, _ fantasy.ToolCall) (fantasy.ToolResponse, error) {
-		return fantasy.NewTextResponse("ok"), nil
-	})
-	return testSessionAgent(env, model, &finishStreamModel{text: "title"}, "system", probe), env
-}
-
-func TestContextOverflowCompactsAndRetries(t *testing.T) {
+func TestIsContextOverflow(t *testing.T) {
 	t.Parallel()
 
-	large := &overflowStreamModel{finishStreamModel: finishStreamModel{text: "recovered"}, limit: 1}
-	agent, env := testOverflowAgent(t, large)
-
-	sess, err := env.sessions.Create(t.Context(), "session")
-	require.NoError(t, err)
-	result, err := agent.Run(t.Context(), SessionAgentCall{SessionID: sess.ID, Prompt: "Inspect the workspace."})
-	require.NoError(t, err)
-	require.NotNil(t, result)
-
-	msgs, err := env.messages.List(t.Context(), sess.ID)
-	require.NoError(t, err)
-	var prompts, answers []string
-	var summaries int
-	for _, msg := range msgs {
-		switch {
-		case msg.IsSummaryMessage:
-			summaries++
-		case msg.Role == message.User:
-			prompts = append(prompts, msg.Content().Text)
-		case msg.Role == message.Assistant && msg.Content().Text != "":
-			answers = append(answers, msg.Content().Text)
-		}
-	}
-	noteCall := SessionAgentCall{Prompt: "Inspect the workspace.", resumed: true}
-	require.Equal(t, 1, summaries, "the overflow must compact once")
-	require.Equal(t, 1, large.failed)
-	require.Equal(t, []string{"Inspect the workspace.", noteCall.modelPrompt()}, prompts)
-	require.Contains(t, answers, "recovered")
+	require.True(t, isContextOverflow(&fantasy.ProviderError{ContextTooLargeErr: true}))
+	require.True(t, isContextOverflow(&fantasy.ProviderError{
+		StatusCode: http.StatusBadRequest,
+		Message:    `invalid params, context window exceeds limit (2013)`,
+	}))
+	require.False(t, isContextOverflow(&fantasy.ProviderError{StatusCode: http.StatusBadRequest, Message: "bad request"}))
+	require.False(t, isContextOverflow(errors.New("context window exceeds limit")))
 }
 
-func TestContextOverflowRetriesOnlyOnce(t *testing.T) {
+func TestContextOverflowCompactsAndRetriesOnce(t *testing.T) {
 	t.Parallel()
 
-	large := &overflowStreamModel{finishStreamModel: finishStreamModel{text: "recovered"}, limit: 5}
-	agent, env := testOverflowAgent(t, large)
+	for _, tt := range []struct {
+		name      string
+		limit     int
+		summaries int
+		wantErr   bool
+	}{
+		{"recovers", 1, 1, false},
+		{"persistent", 5, 1, true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 
-	sess, err := env.sessions.Create(t.Context(), "session")
-	require.NoError(t, err)
-	_, err = agent.Run(t.Context(), SessionAgentCall{SessionID: sess.ID, Prompt: "Inspect the workspace."})
-	require.Error(t, err)
-	var providerErr *fantasy.ProviderError
-	require.True(t, errors.As(err, &providerErr))
-	require.True(t, providerErr.IsContextTooLarge())
+			env := testEnv(t)
+			large := &overflowModel{
+				finishStreamModel: finishStreamModel{text: "done"},
+				err:               &fantasy.ProviderError{StatusCode: http.StatusBadRequest, Message: "too long", ContextTooLargeErr: true},
+				limit:             tt.limit,
+			}
+			probe := fantasy.NewAgentTool("probe", "Return a test result.", func(_ context.Context, _ struct{}, _ fantasy.ToolCall) (fantasy.ToolResponse, error) {
+				return fantasy.NewTextResponse("ok"), nil
+			})
+			agent := testSessionAgent(env, large, &finishStreamModel{text: "title"}, "system", probe)
 
-	msgs, err := env.messages.List(t.Context(), sess.ID)
-	require.NoError(t, err)
-	var summaries int
-	for _, msg := range msgs {
-		if msg.IsSummaryMessage {
-			summaries++
-		}
+			sess, err := env.sessions.Create(t.Context(), "session")
+			require.NoError(t, err)
+			_, err = agent.Run(t.Context(), SessionAgentCall{SessionID: sess.ID, Prompt: "Inspect the workspace."})
+			if tt.wantErr {
+				require.Error(t, err)
+			} else {
+				require.NoError(t, err)
+			}
+
+			msgs, err := env.messages.List(t.Context(), sess.ID)
+			require.NoError(t, err)
+			var summaries int
+			for _, msg := range msgs {
+				if msg.IsSummaryMessage {
+					summaries++
+				}
+			}
+			require.Equal(t, tt.summaries, summaries)
+			require.Equal(t, min(tt.limit, 2), large.rejected)
+			last := msgs[len(msgs)-1]
+			require.Equal(t, message.Assistant, last.Role)
+			if tt.wantErr {
+				require.Equal(t, message.FinishReasonError, last.FinishPart().Reason)
+			} else {
+				require.Equal(t, "done", last.Content().Text)
+			}
+		})
 	}
-	require.Equal(t, 1, summaries, "a second overflow must not compact again")
-	require.Equal(t, 2, large.failed, "the request runs exactly once more after compaction")
 }
 
-func TestContextOverflowWithoutAutoSummarizeReportsError(t *testing.T) {
+func TestContextOverflowReportsProviderErrorWhenNotRetried(t *testing.T) {
 	t.Parallel()
 
-	large := &overflowStreamModel{finishStreamModel: finishStreamModel{text: "recovered"}, limit: 1}
-	agent, env := testOverflowAgent(t, large)
-	agent.(*sessionAgent).disableAutoSummarize = true
+	overflowErr := &fantasy.ProviderError{StatusCode: http.StatusBadRequest, Message: "prompt is too long", ContextTooLargeErr: true}
+	for _, tt := range []struct {
+		name          string
+		setup         func(sa *sessionAgent, large *overflowModel)
+		wantSummaries int
+	}{
+		{
+			name: "PreCompact hook blocks",
+			setup: func(sa *sessionAgent, _ *overflowModel) {
+				dir := t.TempDir()
+				sa.hooks = hooks.NewRunner(hooks.Static(map[string][]config.HookConfig{
+					hooks.EventPreCompact: {{Command: `echo "not now" >&2; exit 2`}},
+				}), dir, dir)
+			},
+		},
+		{
+			name: "summary also too large",
+			setup: func(_ *sessionAgent, large *overflowModel) {
+				large.summaryErr = overflowErr
+			},
+			wantSummaries: 1,
+		},
+		{
+			name: "auto-summarize disabled",
+			setup: func(sa *sessionAgent, _ *overflowModel) {
+				sa.disableAutoSummarize = true
+			},
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 
-	sess, err := env.sessions.Create(t.Context(), "session")
-	require.NoError(t, err)
-	_, err = agent.Run(t.Context(), SessionAgentCall{SessionID: sess.ID, Prompt: "Inspect the workspace."})
-	var providerErr *fantasy.ProviderError
-	require.True(t, errors.As(err, &providerErr))
-	require.True(t, providerErr.IsContextTooLarge())
+			env := testEnv(t)
+			large := &overflowModel{
+				finishStreamModel: finishStreamModel{text: "done"},
+				err:               overflowErr,
+				limit:             5,
+			}
+			probe := fantasy.NewAgentTool("probe", "Return a test result.", func(_ context.Context, _ struct{}, _ fantasy.ToolCall) (fantasy.ToolResponse, error) {
+				return fantasy.NewTextResponse("ok"), nil
+			})
+			sa := testSessionAgent(env, large, &finishStreamModel{text: "title"}, "system", probe).(*sessionAgent)
+			tt.setup(sa, large)
 
-	msgs, listErr := env.messages.List(t.Context(), sess.ID)
-	require.NoError(t, listErr)
-	for _, msg := range msgs {
-		require.False(t, msg.IsSummaryMessage, "auto-summarize is off, so nothing may compact")
+			sess, err := env.sessions.Create(t.Context(), "session")
+			require.NoError(t, err)
+			result, err := sa.Run(t.Context(), SessionAgentCall{SessionID: sess.ID, Prompt: "Inspect the workspace."})
+			require.Nil(t, result)
+			var providerErr *fantasy.ProviderError
+			require.ErrorAs(t, err, &providerErr)
+			require.Equal(t, "prompt is too long", providerErr.Message)
+			require.False(t, errors.Is(err, ErrCompactionBlocked))
+
+			require.Equal(t, 1, large.rejected)
+			require.Equal(t, tt.wantSummaries, large.summaries)
+
+			msgs, err := env.messages.List(t.Context(), sess.ID)
+			require.NoError(t, err)
+			var assistants []message.Message
+			for _, msg := range msgs {
+				if msg.Role == message.Assistant && !msg.IsSummaryMessage {
+					assistants = append(assistants, msg)
+				}
+			}
+			require.Len(t, assistants, 1)
+			finish := assistants[0].FinishPart()
+			require.Equal(t, message.FinishReasonError, finish.Reason)
+			require.Equal(t, "prompt is too long", finish.Details)
+			require.NotContains(t, finish.Details, "retrying")
+		})
 	}
-	require.Equal(t, 1, large.failed)
-}
-
-func TestContextOverflowBlockedCompactionReportsError(t *testing.T) {
-	t.Parallel()
-
-	large := &overflowStreamModel{finishStreamModel: finishStreamModel{text: "recovered"}, limit: 5}
-	agent, env := testOverflowAgent(t, large)
-	sa := agent.(*sessionAgent)
-	dir := t.TempDir()
-	sa.hooks = hooks.NewRunner(hooks.Static(map[string][]config.HookConfig{
-		hooks.EventPreCompact: {{Command: `echo "not now" >&2; exit 2`}},
-	}), dir, dir)
-
-	sess, err := env.sessions.Create(t.Context(), "session")
-	require.NoError(t, err)
-	_, err = sa.Run(t.Context(), SessionAgentCall{SessionID: sess.ID, Prompt: "Inspect the workspace."})
-	var providerErr *fantasy.ProviderError
-	require.True(t, errors.As(err, &providerErr))
-	require.True(t, providerErr.IsContextTooLarge(), "the overflow that stopped the turn is what surfaces")
-	require.False(t, sa.HasActiveTurn(sess.ID))
-
-	msgs, listErr := env.messages.List(t.Context(), sess.ID)
-	require.NoError(t, listErr)
-	for _, msg := range msgs {
-		require.False(t, msg.IsSummaryMessage, "a blocked PreCompact hook must not leave a summary")
-	}
-	require.Equal(t, 1, large.failed, "a blocked compaction must not retry the request")
 }
